@@ -1,407 +1,112 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BouvierC | 游戏开发者作品集</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#06b6d4',
-                        dark: '#0f172a',
-                        darker: '#020617',
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                    },
-                }
-            }
-        }
-    </script>
-    <style type="text/tailwindcss">
-        @layer utilities {
-            .text-gradient {
-                background-clip: text;
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-            }
-            .card-hover {
-                transition: all 0.3s ease;
-            }
-            .card-hover:hover {
-                transform: translateY(-4px);
-                border-color: theme('colors.primary');
-            }
-        }
-        html {
-            scroll-behavior: smooth;
-        }
-    </style>
-    <style>
-        /* 浅色模式变量定义 */
-        body.light-mode {
-            --bg-dark: #f8fafc;
-            --bg-darker: #ffffff;
-            --text-gray-200: #0f172a;
-            --text-gray-400: #475569;
-            --border-gray-800: #e2e8f0;
-            --card-bg: #ffffff;
-            --btn-bg: #f1f5f9;
-            --btn-hover: #e2e8f0;
-        }
-
-        /* 修复：覆盖body自身的深色背景 */
-        body.light-mode.bg-dark {
-            background-color: var(--bg-dark) !important;
-        }
-
-        /* 背景色覆盖 */
-        body.light-mode .bg-darker {
-            background-color: var(--bg-darker) !important;
-        }
-
-        body.light-mode nav.bg-darker\/80 {
-            background-color: rgba(255, 255, 255, 0.8) !important;
-        }
-
-        /* 文字颜色覆盖 */
-        body.light-mode.text-gray-200,
-        body.light-mode .text-gray-200 {
-            color: var(--text-gray-200) !important;
-        }
-
-        body.light-mode .text-gray-400,
-        body.light-mode footer {
-            color: var(--text-gray-400) !important;
-        }
-
-        body.light-mode .text-white {
-            color: #0f172a !important;
-        }
-
-        /* 边框颜色覆盖 */
-        body.light-mode .border-gray-800 {
-            border-color: var(--border-gray-800) !important;
-        }
-
-        body.light-mode .border-gray-600 {
-            border-color: #cbd5e1 !important;
-        }
-
-        /* 按钮与标签样式覆盖 */
-        body.light-mode .bg-gray-800 {
-            background-color: var(--btn-bg) !important;
-            color: var(--text-gray-200) !important;
-        }
-
-        body.light-mode .hover\:bg-gray-700:hover {
-            background-color: var(--btn-hover) !important;
-        }
-
-        /* 卡片样式 */
-        body.light-mode .card-hover {
-            background-color: var(--card-bg) !important;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-        }
-
-        body.light-mode .card-hover:hover {
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
-        }
-
-        /* 禁用交互的按钮样式 + 渐变过渡 */
-        .contact-disabled {
-            cursor: default;
-            user-select: none;
-            transition: all 0.3s ease;
-        }
-
-        /* 可点击卡片：鼠标变手型 */
-        .clickable-card {
-            cursor: pointer;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BouvierC · 游戏开发作品集</title>
+  <meta name="description" content="BouvierC 的游戏开发作品集。在线试玩平台解谜游戏 Only Jump Twice 和物理动作游戏《灵躲》，了解玩法与关卡的设计过程。">
+  <meta name="theme-color" content="#121514">
+  <meta property="og:title" content="BouvierC · 游戏开发作品集">
+  <meta property="og:description" content="试玩 Only Jump Twice 和《灵躲》，通过实机画面了解我的游戏制作与关卡设计。">
+  <meta property="og:image" content="https://bouvierc.github.io/assets/images/frosted-forest.webp">
+  <link rel="icon" href="assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
 </head>
-<body class="bg-dark text-gray-200 font-sans">
-    <!-- 导航栏 -->
-    <nav class="fixed top-0 w-full bg-darker/80 backdrop-blur-md z-50 border-b border-gray-800">
-        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="text-xl font-bold text-white">BouvierC</a>
-            <div class="flex gap-6 text-sm items-center">
-                <a href="#home" class="hover:text-primary transition-colors">首页</a>
-                <a href="#projects" class="hover:text-primary transition-colors">作品</a>
-                <a href="#about" class="hover:text-primary transition-colors">关于我</a>
-                <a href="#contact" class="hover:text-primary transition-colors">联系</a>
-                <button id="themeToggle" class="px-3 py-1 border border-gray-600 rounded-lg hover:border-primary hover:text-primary transition-colors text-sm">
-                    浅色模式
-                </button>
-            </div>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-head" id="home">
+    <div class="wrap head-inner">
+      <a class="brand" href="#home" aria-label="BouvierC 首页"><img src="assets/brand.svg" width="31" height="31" alt="">BouvierC</a>
+      <nav class="main-nav" id="main-nav" aria-label="主导航">
+        <a href="#projects">作品</a><a href="#about">关于我</a><a href="#contact">联系</a>
+      </nav>
+      <div class="head-actions">
+        <button type="button" class="icon-btn js-only" id="theme-toggle" aria-label="切换到浅色模式" title="切换到浅色模式"><svg class="icon theme-sun" aria-hidden="true"><use href="assets/icons.svg#sun"></use></svg><svg class="icon theme-moon" aria-hidden="true"><use href="assets/icons.svg#moon"></use></svg></button>
+        <a class="github-link" href="https://github.com/BouvierC" aria-label="BouvierC 的 GitHub 主页"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg><span>GitHub</span><svg class="icon small-arrow" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a>
+        <button type="button" class="icon-btn menu-toggle js-only" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"></use></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art" id="hero-art">
+        <img id="hero-image" src="assets/images/frosted-forest.webp" srcset="assets/images/frosted-forest-small.webp 820w, assets/images/frosted-forest.webp 1600w" sizes="(max-width: 700px) 100vw, 68vw" alt="《Only Jump Twice》主菜单美术，青色主角站在雪林的冰台上" fetchpriority="high" width="1600" height="1135">
+      </div>
+      <div class="hero-shade"></div>
+      <div class="wrap hero-wrap">
+        <div class="hero-copy">
+          <p class="kicker hero-kicker"><span class="signal" aria-hidden="true"></span> GAME DEVELOPMENT PORTFOLIO</p>
+          <h1 id="hero-title">BouvierC<span>.</span></h1>
+          <p class="hero-role">游戏开发者<span class="role-line" aria-hidden="true"></span>关卡设计</p>
+          <p class="hero-intro">我用 Unity 和 C# 做游戏。从两次起跳的限制，到一整段可玩的关卡，我关心玩家如何发现自己的路线。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" id="hero-play" href="games/only-jump-twice/"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg><span>试玩 Only Jump Twice</span></a>
+            <a class="btn btn-secondary" href="#projects">浏览作品<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-down"></use></svg></a>
+          </div>
         </div>
-    </nav>
-
-    <!-- 首页 Hero 区域 -->
-    <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-6">
-        <div class="max-w-4xl text-center">
-            <img src="https://picsum.photos/id/237/200/200" alt="头像" 
-                 class="w-32 h-32 rounded-full mx-auto mb-8 border-4 border-primary/30 object-cover">
-            
-            <h1 class="text-5xl md:text-6xl font-bold text-white mb-4">你好，我是BouvierC</h1>
-            
-            <p class="text-xl md:text-2xl text-gradient bg-gradient-to-r from-primary to-cyan-300 mb-6">
-                游戏开发者 / 独立插件作者
-            </p>
-            
-            <div class="flex flex-wrap justify-center gap-3 mb-10">
-                <span class="px-4 py-1.5 bg-gray-800 rounded-full text-sm border border-gray-700">Unity</span>
-                <span class="px-4 py-1.5 bg-gray-800 rounded-full text-sm border border-gray-700">Python</span>
-                <span class="px-4 py-1.5 bg-gray-800 rounded-full text-sm border border-gray-700">C#</span>
-                <span class="px-4 py-1.5 bg-gray-800 rounded-full text-sm border border-gray-700">游戏设计</span>
-                <span class="px-4 py-1.5 bg-gray-800 rounded-full text-sm border border-gray-700">工具开发</span>
-            </div>
-
-            <div class="flex flex-wrap justify-center gap-4">
-                <a href="#projects" class="px-8 py-3 bg-primary text-white font-medium rounded-lg hover:bg-cyan-500 transition-colors">
-                    查看我的作品
-                </a>
-            </div>
+        <div class="hero-gallery">
+          <p class="gallery-caption" aria-live="polite" aria-atomic="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#aperture"></use></svg><span><b id="scene-project">Only Jump Twice</b><span class="gallery-divider">/</span><span id="scene-name">主菜单美术</span></span></p>
+          <div class="gallery-controls js-only" role="group" aria-label="切换作品画面">
+            <button class="gallery-arrow" type="button" data-scene-step="-1" aria-label="上一张画面"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#prev"></use></svg></button>
+            <span id="scene-count" aria-hidden="true">01<span> / 03</span></span>
+            <button class="gallery-arrow" type="button" data-scene-step="1" aria-label="下一张画面"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#next"></use></svg></button>
+          </div>
         </div>
+      </div>
     </section>
-
-    <!-- 作品展示区域 -->
-    <section id="projects" class="py-24 px-6">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl font-bold text-white text-center mb-4">我的作品</h2>
-            <p class="text-gray-400 text-center mb-16 max-w-2xl mx-auto">
-                精选游戏项目与开发工具插件，涵盖玩法设计、技术实现与工具链开发
-            </p>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- 作品卡片 1：Only Jump Twice（整卡可点击跳转） -->
-                <div class="bg-darker rounded-xl overflow-hidden border border-gray-800 card-hover clickable-card"
-                     onclick="window.open('https://bouvierc.github.io/games/only-jump-twice/', '_blank')">
-                    <img src="only-jump-twice-cover.jpg" alt="《Only Jump Twice》" class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-white mb-2">《Only Jump Twice》平台跳跃游戏</h3>
-                        <p class="text-gray-400 text-sm mb-4">
-                            基于Unity开发的肉鸽平台跳跃游戏，设计了30+关卡与随机道具系统，实现了流畅的二段跳物理手感。
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs px-2 py-1 bg-gray-800 rounded text-primary">Unity</span>
-                            <span class="text-xs px-2 py-1 bg-gray-800 rounded text-primary">C#</span>
-                            <span class="text-xs px-2 py-1 bg-gray-800 rounded text-primary">关卡设计</span>
-                        </div>
-                        <div class="flex gap-3 text-sm">
-                            <span class="text-primary">点击卡片在线试玩 →</span>
-                            <a href="#" onclick="event.stopPropagation()" class="text-primary hover:underline ml-auto">源码仓库</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 作品卡片 2：AI语系识别网页 -->
-                <div class="bg-darker rounded-xl overflow-hidden border border-gray-800 card-hover">
-                    <img src="ai-language-cover.jpg" alt="AI语系识别网页" class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-white mb-2">AI语系识别网页</h3>
-                        <p class="text-gray-400 text-sm mb-4">
-                            基于scikit-learn算法库与PyTorch深度学习框架构建，使用Kespeech数据集训练，实现不同口音与语种的智能识别与分类。
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs px-2 py-1 bg-gray-800 rounded text-primary">Python</span>
-                            <span class="text-xs px-2 py-1 bg-gray-800 rounded text-primary">scikit-learn</span>
-                            <span class="text-xs px-2 py-1 bg-gray-800 rounded text-primary">PyTorch</span>
-                            <span class="text-xs px-2 py-1 bg-gray-800 rounded text-primary">语音识别</span>
-                        </div>
-                        <div class="flex gap-3 text-sm">
-                            <a href="#" class="text-primary hover:underline">在线演示</a>
-                            <a href="#" class="text-primary hover:underline">源码仓库</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 作品卡片 3：The Samara -->
-                <div class="bg-darker rounded-xl overflow-hidden border border-gray-800 card-hover">
-                    <img src="the-samara-cover.jpg" alt="《The Samara》" class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-white mb-2">《The Samara》类肉鸽游戏机制测试</h3>
-                        <p class="text-gray-400 text-sm mb-4">
-                            独立设计的类肉鸽游戏机制原型，验证技能树系统、随机房间生成与多周目难度递进的核心玩法循环。
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs px-2 py-1 bg-gray-800 rounded text-primary">游戏设计</span>
-                            <span class="text-xs px-2 py-1 bg-gray-800 rounded text-primary">原型开发</span>
-                            <span class="text-xs px-2 py-1 bg-gray-800 rounded text-primary">数值策划</span>
-                            <span class="text-xs px-2 py-1 bg-gray-800 rounded text-primary">机制测试</span>
-                        </div>
-                        <div class="flex gap-3 text-sm">
-                            <a href="#" class="text-primary hover:underline">演示视频</a>
-                            <a href="#" class="text-primary hover:underline">设计文档</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section class="works wrap" id="projects" aria-labelledby="works-title">
+      <div class="section-head">
+        <div><p class="kicker section-kicker">SELECTED WORK</p><h2 id="works-title">精选作品<span class="accent-dot">.</span></h2></div>
+        <div class="filters js-only" role="group" aria-label="按作品类型筛选">
+          <button type="button" aria-pressed="true" data-filter="all">全部</button>
+          <button type="button" aria-pressed="false" data-filter="game">游戏</button>
+          <button type="button" aria-pressed="false" data-filter="tool">工具</button>
         </div>
+      </div>
+      <p class="visually-hidden" aria-live="polite" id="filter-status"></p>
+      <div class="project-grid">
+        <article class="project-card" data-kind="game">
+          <a class="project-link" href="projects/only-jump-twice.html" aria-labelledby="jump-title">
+            <div class="card-cover"><img src="assets/images/forest.webp" alt="第 16 关实机画面，角色面对月光下的钥匙和上锁的出口" width="1280" height="720"></div>
+            <div class="card-content"><p class="card-type"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#gamepad"></use></svg>独立游戏<span>/</span>平台解谜</p><div class="card-title"><h3 id="jump-title" lang="en">Only Jump Twice</h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></div><p class="card-summary">每次挑战只有两次起跳。观察落点，在实验室与森林的 20 个关卡中规划路线。</p><ul class="tags"><li>Unity</li><li>C#</li><li>关卡设计</li></ul></div>
+          </a>
+          <a class="media-label quick-play" href="games/only-jump-twice/" aria-label="在线试玩 Only Jump Twice"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg>在线试玩</a>
+        </article>
+        <article class="project-card" data-kind="game">
+          <a class="project-link" href="projects/lingdo.html" aria-labelledby="lingdo-title">
+            <div class="card-cover"><img src="assets/images/lingdo-title.webp" alt="《灵躲》网页版标题画面，暗色背景中浮现发光的中英文游戏名" width="1440" height="810"></div>
+            <div class="card-content"><p class="card-type"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#gamepad"></use></svg>团队游戏<span>/</span>物理动作</p><div class="card-title"><h3 id="lingdo-title">灵躲 <small lang="en">Lingdo</small></h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></div><p class="card-summary">在暗夜里瞄准、蓄力，松开按键跃过石坎，或借一次冲撞击退敌人。</p><ul class="tags"><li>动作设计</li><li>物理交互</li><li>关卡原型</li></ul></div>
+          </a>
+          <a class="media-label quick-play" href="https://lingdo.pnng.fun/" aria-label="在线试玩灵躲"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg>在线试玩</a>
+        </article>
+        <article class="project-card" data-kind="tool">
+          <a class="project-link" href="projects/accent-lens.html" aria-labelledby="accent-title">
+            <div class="card-cover tool-cover"><div class="tool-screen"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="assets/images/accent.webp" alt="普通话口音倾向识别工具的模型训练与验证看板" width="1280" height="587"></div><span class="media-label">工具界面</span></div>
+            <div class="card-content"><p class="card-type"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tools"></use></svg>开发工具<span>/</span>语音分析</p><div class="card-title"><h3 class="zh-title" id="accent-title">普通话口音识别</h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></div><p class="card-summary">朗读一段普通话，查看模型给出的口音倾向。在同一看板中检查训练与验证结果。</p><ul class="tags"><li>Python</li><li>语音分类</li><li>机器学习</li></ul></div>
+          </a>
+        </article>
+      </div>
     </section>
-
-    <!-- 关于我 / 简历区域 -->
-    <section id="about" class="py-24 px-6 bg-darker">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="text-3xl font-bold text-white text-center mb-4">关于我</h2>
-            <p class="text-gray-400 text-center mb-16">专注游戏开发运营与AI工具落地，兼具产品思维与技术实现能力</p>
-
-            <div class="grid md:grid-cols-2 gap-12">
-                <div>
-                    <h3 class="text-xl font-bold text-white mb-6">个人经历</h3>
-                    <div class="space-y-8 text-gray-300">
-                        <!-- 经历1：最新 -->
-                        <div>
-                            <p class="text-primary font-medium">2026.06 - 2026.08 | 创梦天地（私企）</p>
-                            <p class="text-white font-medium mt-1">游戏运营与后端工程师（AI数据方向）</p>
-                            <ul class="text-sm text-gray-400 mt-2 space-y-1.5 list-disc pl-5">
-                                <li>平台数据迁移：协助完成智齿客服平台相关数据迁移工作，确保历史数据完整、准确迁移至新系统。</li>
-                                <li>智能体开发：开发用于玩家调研、未成年判定及充值记录比对查询的智能体（Agent），将重复性人工查询自动化，提升运营效率。</li>
-                            </ul>
-                        </div>
-
-                        <!-- 经历2 -->
-                        <div>
-                            <p class="text-primary font-medium">2025.06 - 2025.08 | 创梦天地（私企）</p>
-                            <p class="text-white font-medium mt-1">游戏运营与开发支持</p>
-                            <ul class="text-sm text-gray-400 mt-2 space-y-1.5 list-disc pl-5">
-                                <li>游戏内测与开发支持：参与《超级洞洞乐》内测工作，协助游戏功能测试与开发协作，优化游戏操作体验，缩短游戏bug生命周期，反馈并推动修复多项体验问题。</li>
-                                <li>长线游戏运营：协助《神庙逃亡》《梦幻花园》系列游戏的活动排期规划与用户问题处理，保障线上活动按时上线与用户诉求闭环。</li>
-                            </ul>
-                        </div>
-
-                        <!-- 经历3 -->
-                        <div>
-                            <p class="text-primary font-medium">2024.06 - 2024.08 | 湖南卫视（国企）</p>
-                            <p class="text-white font-medium mt-1">节目制作与设计实习生</p>
-                            <ul class="text-sm text-gray-400 mt-2 space-y-1.5 list-disc pl-5">
-                                <li>节目协助：协助郭舟导演，参与《乡村》《中国澳交》栏目的拍摄与后期剪辑工作，熟悉电视节目制作全流程。</li>
-                                <li>平面设计：为2024年永州柑橘节独立设计舞台海报，作品获采用并用于活动现场视觉呈现。</li>
-                                <li>跨部门协作：与导演组、摄影组及后期团队紧密配合，保障节目录制与素材交付进度。</li>
-                            </ul>
-                        </div>
-
-                        <!-- 经历4：教育背景 -->
-                        <div>
-                            <p class="text-primary font-medium">2023.09 - 至今 | 澳门科技大学</p>
-                            <p class="text-white font-medium mt-1">数字媒体技术 本科</p>
-                            <p class="text-sm text-gray-400 mt-2">
-                                创思社社团成员，专注游戏开发运营、交互设计与数字媒体技术方向。
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <h3 class="text-xl font-bold text-white mb-6">技术能力</h3>
-                    <div class="space-y-4">
-                        <div>
-                            <div class="flex justify-between mb-1">
-                                <span>Unity / C# 开发</span>
-                                <span class="text-primary">熟练</span>
-                            </div>
-                            <div class="w-full bg-gray-800 rounded-full h-2">
-                                <div class="bg-primary h-2 rounded-full" style="width: 80%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-1">
-                                <span>Python 工具开发 / AI应用</span>
-                                <span class="text-primary">熟练</span>
-                            </div>
-                            <div class="w-full bg-gray-800 rounded-full h-2">
-                                <div class="bg-primary h-2 rounded-full" style="width: 78%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-1">
-                                <span>游戏设计 / 关卡策划</span>
-                                <span class="text-primary">擅长</span>
-                            </div>
-                            <div class="w-full bg-gray-800 rounded-full h-2">
-                                <div class="bg-primary h-2 rounded-full" style="width: 85%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-1">
-                                <span>游戏运营 / 数据分析</span>
-                                <span class="text-primary">掌握</span>
-                            </div>
-                            <div class="w-full bg-gray-800 rounded-full h-2">
-                                <div class="bg-primary h-2 rounded-full" style="width: 70%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div><p class="kicker section-kicker">ABOUT ME</p><h2 id="about-title">关于我<span class="accent-dot">.</span></h2>
+          <p class="about-lead">从做出能玩的原型，<br>到看懂玩家的选择。</p>
+          <p class="body-copy">我在澳门科技大学学习数字媒体技术。做独立项目时，我写角色控制、搭关卡，再看玩家在哪一步犹豫或重来。在团队里，我把这些观察带回关卡设计和测试。</p>
         </div>
-    </section>
-
-    <!-- 联系方式 -->
-    <section id="contact" class="py-24 px-6">
-        <div class="max-w-4xl mx-auto text-center">
-            <h2 class="text-3xl font-bold text-white text-center mb-4">联系我</h2>
-            <p class="text-gray-400 mb-10 max-w-xl mx-auto">
-                欢迎游戏开发合作、工作机会交流，可通过以下方式联系我
-            </p>
-
-            <div class="flex flex-wrap justify-center gap-6">
-                <!-- QQ邮箱：禁用点击交互 -->
-                <div class="flex items-center gap-2 px-6 py-3 bg-gray-800 rounded-lg contact-disabled">
-                    <span>📧</span>
-                    <span>QQ：320386524@qq.com</span>
-                </div>
-
-                <!-- 电话：禁用点击交互 -->
-                <div class="flex items-center gap-2 px-6 py-3 bg-gray-800 rounded-lg contact-disabled">
-                    <span>📞</span>
-                    <span>+86 18873980101</span>
-                </div>
-
-                <a href="#" class="flex items-center gap-2 px-6 py-3 bg-gray-800 rounded-lg hover:bg-gray-700 transition-colors">
-                    <span>💻</span>
-                    <span>GitHub 主页</span>
-                </a>
-
-                <a href="https://space.bilibili.com/384557759?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-6 py-3 bg-gray-800 rounded-lg hover:bg-gray-700 transition-colors">
-                    <span>📺</span>
-                    <span>Bilibili个人主页</span>
-                </a>
-            </div>
+        <div class="experience"><h3>制作与实践</h3>
+          <div class="experience-row"><p class="exp-date">2026.06 — 08</p><div><h4>创梦天地 <span>游戏运营与后端工程师</span></h4><p>协助客服平台数据迁移，开发用于玩家调研和记录比对的查询工具。</p></div></div>
+          <div class="experience-row"><p class="exp-date">2025.06 — 08</p><div><h4>创梦天地 <span>游戏运营与开发支持</span></h4><p>参与《超级洞洞乐》内测，跟进操作体验问题，并支持《神庙逃亡》《梦幻花园》的活动排期。</p></div></div>
+          <div class="experience-row"><p class="exp-date">2024.06 — 08</p><div><h4>湖南卫视 <span>节目制作与设计实习生</span></h4><p>参与拍摄与后期剪辑，为永州柑橘节设计舞台海报。</p></div></div>
+          <div class="experience-row"><p class="exp-date">2023.09 — 至今</p><div><h4>澳门科技大学 <span>数字媒体技术本科</span></h4><p>创思社成员，关注游戏开发、交互设计与数字媒体。</p></div></div>
         </div>
+      </div>
     </section>
-
-    <!-- 页脚 -->
-    <footer class="py-8 px-6 border-t border-gray-800 text-center text-gray-500 text-sm">
-        <p>© 2026 BouvierC | 用代码与创意打造游戏世界</p>
-    </footer>
-
-    <script>
-        const themeToggle = document.getElementById('themeToggle');
-
-        themeToggle.addEventListener('click', () => {
-            document.body.classList.toggle('light-mode');
-
-            if (document.body.classList.contains('light-mode')) {
-                themeToggle.textContent = '深色模式';
-                localStorage.setItem('theme', 'light');
-            } else {
-                themeToggle.textContent = '浅色模式';
-                localStorage.setItem('theme', 'dark');
-            }
-        });
-
-        window.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('theme');
-            if (savedTheme === 'light') {
-                document.body.classList.add('light-mode');
-                themeToggle.textContent = '深色模式';
-            }
-        });
-    </script>
+    <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+      <div><p class="kicker section-kicker">CONTACT</p><h2 id="contact-title">联系我<span class="accent-dot">.</span></h2><p class="body-copy">欢迎交流游戏制作、关卡设计与合作机会。</p></div>
+      <div class="contact-links"><a href="mailto:320386524@qq.com" class="contact-email">320386524@qq.com <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a><div><a href="https://github.com/BouvierC">GitHub <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a><a href="https://space.bilibili.com/384557759">哔哩哔哩 <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a><a href="tel:+8618873980101">+86 188 7398 0101</a></div></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><span>© 2026 BouvierC</span><a href="#home">返回顶部 ↑</a></div></footer>
 </body>
 </html>

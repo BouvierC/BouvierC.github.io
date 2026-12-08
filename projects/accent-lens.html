@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>普通话口音倾向识别 · BouvierC 游戏开发作品集</title>
+  <meta name="description" content="读一段普通话，让模型判断这段语音呈现出的口音倾向。为了检查模型的表现，我把训练状态、样本和验证结果放在同一个网页看板里。">
+  <link rel="icon" href="../assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="detail.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body class="case-page">
+  <a class="case-skip" href="#project">跳至项目内容</a>
+  <header class="case-header">
+    <nav class="case-shell case-navbar" aria-label="网站导航">
+      <a class="case-brand" href="../index.html" aria-label="BouvierC 首页"><img src="../assets/brand.svg" width="28" height="28" alt="">BouvierC</a>
+      <a class="case-back" href="../index.html#projects"><span aria-hidden="true">←</span> 返回作品集</a>
+    </nav>
+  </header>
+
+  <main id="project" class="case-shell">
+    <article aria-labelledby="project-title">
+      <header class="case-title">
+        <div>
+          <p class="case-kind">语音分析工具</p>
+          <h1 id="project-title">普通话口音倾向识别</h1>
+          <p class="case-summary">读一段普通话，让模型判断这段语音呈现出的口音倾向。为了检查模型的表现，我把训练状态、样本和验证结果放在同一个网页看板里。</p>
+        </div>
+        <dl class="case-facts" aria-label="项目信息">
+          <div><dt>输入</dt><dd>普通话语音</dd></div>
+          <div><dt>用途</dt><dd>口音倾向判断</dd></div>
+          <div><dt>数据</dt><dd>KeSpeech</dd></div>
+        </dl>
+      </header>
+      <figure class="case-figure">
+        <img src="../assets/images/accent.webp" width="1280" height="587" alt="普通话口音识别工具的模型验证看板，列出训练状态、数据划分与硬件负载。" fetchpriority="high" decoding="async">
+        <figcaption>模型验证界面 · 训练状态、数据划分和硬件负载。</figcaption>
+      </figure>
+
+      <div class="case-notes">
+        <section class="case-note">
+          <h2>朗读与判断</h2>
+          <p>界面提供一段普通话朗读文本，模型根据语音给出口音倾向。相同的文本可以读出不同的发音特征，这正是这项练习想观察的差异。</p>
+        </section>
+        <section class="case-note">
+          <h2>检查模型表现</h2>
+          <p>训练、验证和测试样本按组显示。打开验证样本时，可以把单条语音的判断放回整个训练过程里查看，方便定位需要进一步检查的样本。</p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="case-footer">
+    <div class="case-shell">
+      <a href="../index.html#projects"><span aria-hidden="true">←</span> 返回全部作品</a>
+      <span class="case-footer-rule">BouvierC · 游戏开发作品集</span>
+    </div>
+  </footer>
+</body>
+</html>
