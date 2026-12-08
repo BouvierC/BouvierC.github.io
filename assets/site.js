@@ -64,15 +64,27 @@ filters.forEach((filter) => {
 
 const sceneImage = document.querySelector("#hero-image");
 if (sceneImage) {
-  const jump = { title: "Only Jump Twice", url: "games/only-jump-twice/" };
-  const lingdo = { title: "灵躲", url: "https://lingdo.pnng.fun/" };
   const scenes = [
-    { game: jump, name: "主菜单美术", src: "frosted-forest.webp", alt: sceneImage.alt, srcset: sceneImage.srcset },
-    { game: lingdo, name: "微光之森 · 实机", src: "lingdo-play.webp", alt: "《灵躲》的白色长尾角色在微光之森蓄力，虚线显示起跳轨迹" },
-    { game: jump, name: "森林 · 第 16 关", src: "forest.webp", alt: "森林第 16 关实机画面，月光下的平台之间有钥匙、星星与出口" }
+    {
+      title: "Only Jump Twice", name: "主菜单美术", layout: "art",
+      src: "frosted-forest.webp", mobile: "frosted-forest-small.webp", srcset: sceneImage.srcset, alt: sceneImage.alt,
+      url: "games/only-jump-twice/", action: "试玩 Only Jump Twice", icon: "play"
+    },
+    {
+      title: "灵躲", name: "微光之森 · 实机", layout: "play",
+      src: "lingdo-play.webp", alt: "《灵躲》的白色长尾角色在微光之森蓄力，虚线显示起跳轨迹",
+      url: "https://lingdo.pnng.fun/", action: "试玩 灵躲", icon: "play"
+    },
+    {
+      title: "普通话口音识别", name: "录音与识别结果", layout: "tool",
+      src: "accent-recognition.webp", mobile: "accent-recognition-mobile.webp",
+      alt: "普通话口音识别工具的一次录音结果，模型给出普通话标准倾向",
+      url: "projects/accent-lens.html", action: "查看识别项目", icon: "arrow-up-right"
+    }
   ];
   const sceneProject = document.querySelector("#scene-project");
-  const playLink = document.querySelector("#hero-play");
+  const sceneLink = document.querySelector("#hero-play");
+  const mobileSource = sceneImage.parentElement.querySelector("source");
   const sceneName = document.querySelector("#scene-name");
   const sceneCount = document.querySelector("#scene-count");
   let currentScene = 0;
@@ -81,13 +93,15 @@ if (sceneImage) {
     button.addEventListener("click", () => {
       currentScene = (currentScene + Number(button.dataset.sceneStep) + scenes.length) % scenes.length;
       const scene = scenes[currentScene];
+      if (mobileSource) mobileSource.srcset = "assets/images/" + (scene.mobile || scene.src);
       sceneImage.srcset = scene.srcset || "";
       sceneImage.src = "assets/images/" + scene.src;
       sceneImage.alt = scene.alt;
-      sceneImage.parentElement.dataset.scene = currentScene === 0 ? "art" : "play";
-      sceneProject.textContent = scene.game.title;
-      playLink.href = scene.game.url;
-      playLink.querySelector("span").textContent = "试玩 " + scene.game.title;
+      sceneImage.parentElement.dataset.scene = scene.layout;
+      sceneProject.textContent = scene.title;
+      sceneLink.href = scene.url;
+      sceneLink.querySelector("span").textContent = scene.action;
+      sceneLink.querySelector("use").setAttribute("href", "assets/icons.svg#" + scene.icon);
       sceneName.textContent = scene.name;
       sceneCount.firstChild.textContent = String(currentScene + 1).padStart(2, "0");
     });
