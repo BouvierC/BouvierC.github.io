@@ -173,9 +173,9 @@
             var buildUrl = "Build";
             var loaderUrl = buildUrl + "/WebGL.loader.js?v=d7a3ee7acf70";
             var config = {
-                dataUrl: buildUrl + "/WebGL.data.unityweb?v=bcfc373a15c1",
-                frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=1274a06e1f64",
-                codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=c9794721a495",
+                dataUrl: buildUrl + "/WebGL.data.unityweb?v=0f64855cc1c7",
+                frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=807a4b790a35",
+                codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=e82564e8610b",
                 // Keep the game at CSS pixel resolution on high-DPI displays.
                 devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1),
                 streamingAssetsUrl: "StreamingAssets",
@@ -208,11 +208,131 @@
             document.getElementById("restart-game").addEventListener("click", () => location.reload());
 
             // ===== 加载 Unity 实例 =====
+            var assetPreparation = Promise.resolve();
+            // Download large GitHub Pages assets in ranges on first use. Full responses also work
+// on servers without range support. Each cache entry is keyed by its build hash.
+async function prepareWebAssets(config, manifest, progress) {
+    if (!window.DecompressionStream || !window.crypto?.subtle || !window.WebAssembly?.compileStreaming) return;
+    const cache = await window.caches?.open("only-jump-twice-web-v1").catch(() => null);
+    const loaded = {};
+    const total = Object.values(manifest).reduce((sum, item) => sum + item.bytes, 0);
+    const blobUrls = [];
+    const urlFor = blob => {
+        const url = URL.createObjectURL(blob);
+        blobUrls.push(url);
+        return url;
+    };
+    function advance(key, count) {
+        loaded[key] = (loaded[key] || 0) + count;
+        progress(Math.min(0.89, Object.values(loaded).reduce((a, b) => a + b, 0) / total * 0.89));
+    }
+    async function ranged(url, bytes) {
+        const step = 512 * 1024;
+        const controller = new AbortController();
+        const part = (start, end) => fetch(url, {
+            headers: { Range: "bytes=" + start + "-" + end },
+            signal: controller.signal
+        });
+        if (bytes <= step) {
+            const response = await fetch(url);
+            if (!response.ok) throw Error("HTTP " + response.status);
+            return response;
+        }
+        const endOf = start => Math.min(bytes, start + step) - 1;
+        const first = await part(0, endOf(0));
+        if (first.status === 200) return first;
+        const read = async (response, start) => {
+            const end = endOf(start);
+            if (response.status !== 206 || response.headers.get("Content-Range") !== "bytes " + start + "-" + end + "/" + bytes)
+                throw Error("Unexpected byte range");
+            const buffer = new Uint8Array(await response.arrayBuffer());
+            if (buffer.length !== end - start + 1) throw Error("Incomplete byte range");
+            return buffer;
+        };
+        // Keep a bounded window and deliver bytes in order for native streaming compilation.
+        const pending = new Map();
+        let next = step, position = 0;
+        // Handle speculative rejections immediately, including after a cancelled request.
+        const settled = promise => promise.then(buffer => ({buffer}), error => ({error}));
+        pending.set(0, settled(read(first, 0)));
+        return new Response(new ReadableStream({
+            async pull(stream) {
+                while (pending.size < 6 && next < bytes) {
+                    const start = next;
+                    pending.set(start, settled(part(start, endOf(start)).then(response => read(response, start))));
+                    next += step;
+                }
+                const result = await pending.get(position);
+                if (result.error) { controller.abort(); throw result.error; }
+                pending.delete(position);
+                position += result.buffer.length;
+                stream.enqueue(result.buffer);
+                if (position === bytes) stream.close();
+            },
+            cancel() { controller.abort(); }
+        }));
+    }
+    const prepared = await Promise.all(Object.entries(manifest).map(async ([key, info]) => {
+        const url = new URL(config[key], location.href).href;
+        const decode = async response => {
+            const stream = response.body.pipeThrough(new TransformStream({
+                transform(chunk, out) { advance(key, chunk.length); out.enqueue(chunk); }
+            })).pipeThrough(new DecompressionStream("gzip"));
+            if (key === "codeUrl") return WebAssembly.compileStreaming(new Response(stream, {headers: {"Content-Type":"application/wasm"}}));
+            return new Response(stream, {headers: {"Content-Type":key === "frameworkUrl" ? "text/javascript" : "application/octet-stream"}}).blob();
+        };
+        const hit = await cache?.match(url).catch(() => null);
+        if (hit) return [key, await decode(hit)];
+        async function verify(response) {
+            const bytes = await response.arrayBuffer();
+            const digest = await crypto.subtle.digest("SHA-256", bytes);
+            const hex = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+            if (hex !== info.hash) throw Error("The game files changed. Reload to get the current version.");
+            if (cache) cache.put(url, new Response(bytes)).catch(() => {});
+        }
+        const prepare = async response => {
+            const [asset] = await Promise.all([decode(response.clone()), verify(response)]);
+            return [key, asset];
+        };
+        try { return await prepare(await ranged(url, info.bytes)); }
+        catch (error) {
+            loaded[key] = 0;
+            const full = await fetch(url, {cache:"reload"});
+            if (!full.ok) throw error;
+            return prepare(full);
+        }
+    }));
+    let reportError;
+    const failure = new Promise((_, reject) => { reportError = reject; });
+    for (const [key, value] of prepared) {
+        if (key === "codeUrl") {
+            config.instantiateWasm = (imports, receive) => {
+                WebAssembly.instantiate(value, imports).then(instance => receive(instance, value)).catch(reportError);
+                return {};
+            };
+            // The fallback loader also asks for codeUrl. Compilation is already complete.
+            config[key] = urlFor(new Blob([]));
+        } else config[key] = urlFor(value);
+    }
+    return {failure, release() { blobUrls.forEach(url => URL.revokeObjectURL(url)); }};
+}
+
+
+            assetPreparation = prepareWebAssets(config, {"dataUrl":{"bytes":10918826,"hash":"0f64855cc1c7917aaa148e53a481a30007a9ac9a8b51081d98b3bb0776eee8f9"},"codeUrl":{"bytes":6372943,"hash":"e82564e8610b6a85e2aae29c9b95196ccce1ce4793b601bcd7982bfc67435d08"},"frameworkUrl":{"bytes":78558,"hash":"807a4b790a35b8d9a23102fb2372e73a93456e24e0db19ab5da0af4bd2df46aa"}}, updateLoadingProgress);
+
+            assetPreparation.catch(function() {});
             var script = document.createElement("script");
             script.src = loaderUrl;
             script.onload = function() {
-                createUnityInstance(canvas, config, function(progress) {
-                    updateLoadingProgress(progress);
+                assetPreparation.then(async function(assets) {
+                    try {
+                        const startup = createUnityInstance(canvas, config, function(progress) {
+                            updateLoadingProgress(assets ? 0.89 + progress * 0.11 : progress);
+                        });
+                        return await (assets ? Promise.race([startup, assets.failure]) : startup);
+                    } finally {
+                        if (assets) assets.release();
+                    }
                 }).then(function(unityInstance) {
                     window.addEventListener("only-jump-twice-exit", async function () {
                         try {
