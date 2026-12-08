@@ -229,17 +229,23 @@ async function prepareWebAssets(config, manifest, progress) {
     async function ranged(url, bytes) {
         const step = 512 * 1024;
         const controller = new AbortController();
-        const part = (start, end) => fetch(url, {
-            headers: { Range: "bytes=" + start + "-" + end },
-            signal: controller.signal
-        });
+        const part = (start, end, retry = false) => {
+            const address = new URL(url);
+            address.searchParams.set("part", start);
+            return fetch(address, {
+                headers: {Range: "bytes=" + start + "-" + end},
+                cache: retry ? "reload" : "default",
+                signal: typeof AbortSignal.any === "function"
+                    ? AbortSignal.any([controller.signal, AbortSignal.timeout(45000)]) : controller.signal
+            });
+        };
         if (bytes <= step) {
             const response = await fetch(url);
             if (!response.ok) throw Error("HTTP " + response.status);
             return response;
         }
         const endOf = start => Math.min(bytes, start + step) - 1;
-        const first = await part(0, endOf(0));
+        const first = await part(0, endOf(0)).catch(() => part(0, endOf(0), true));
         if (first.status === 200) return first;
         const read = async (response, start) => {
             const end = endOf(start);
@@ -249,17 +255,27 @@ async function prepareWebAssets(config, manifest, progress) {
             if (buffer.length !== end - start + 1) throw Error("Incomplete byte range");
             return buffer;
         };
+        async function readPart(start, initial) {
+            for (let attempt = 0; ; attempt++) {
+                try {
+                    const response = (attempt === 0 && initial) || await part(start, endOf(start), attempt > 0);
+                    return await read(response, start);
+                } catch (error) {
+                    if (controller.signal.aborted || attempt >= 2) throw error;
+                }
+            }
+        }
         // Keep a bounded window and deliver bytes in order for native streaming compilation.
         const pending = new Map();
         let next = step, position = 0;
         // Handle speculative rejections immediately, including after a cancelled request.
         const settled = promise => promise.then(buffer => ({buffer}), error => ({error}));
-        pending.set(0, settled(read(first, 0)));
+        pending.set(0, settled(readPart(0, first)));
         return new Response(new ReadableStream({
             async pull(stream) {
                 while (pending.size < 6 && next < bytes) {
                     const start = next;
-                    pending.set(start, settled(part(start, endOf(start)).then(response => read(response, start))));
+                    pending.set(start, settled(readPart(start)));
                     next += step;
                 }
                 const result = await pending.get(position);
@@ -282,7 +298,10 @@ async function prepareWebAssets(config, manifest, progress) {
             return new Response(stream, {headers: {"Content-Type":key === "frameworkUrl" ? "text/javascript" : "application/octet-stream"}}).blob();
         };
         const hit = await cache?.match(url).catch(() => null);
-        if (hit) return [key, await decode(hit)];
+        if (hit) {
+            try { return [key, await decode(hit)]; }
+            catch { loaded[key] = 0; await cache.delete(url).catch(() => {}); }
+        }
         async function verify(response) {
             const bytes = await response.arrayBuffer();
             const digest = await crypto.subtle.digest("SHA-256", bytes);
