@@ -79,7 +79,7 @@ if (sceneImage) {
       title: "普通话口音识别", name: "录音与识别结果", layout: "tool",
       src: "accent-recognition.webp", mobile: "accent-recognition-mobile.webp",
       alt: "普通话口音识别工具的一次录音结果，模型给出普通话标准倾向",
-      url: "projects/accent-lens.html", action: "查看识别项目", icon: "arrow-up-right"
+      url: "tools/accent/", action: "体验口音识别", icon: "arrow-up-right"
     }
   ];
   const sceneProject = document.querySelector("#scene-project");

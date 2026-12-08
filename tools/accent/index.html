@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>普通话口音倾向识别 · 录音体验</title>
+  <meta name="description" content="朗读一段普通话，通过 BouvierC 的电脑运行语音模型，查看本次录音的口音倾向。">
+  <link rel="icon" href="../../assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <nav aria-label="站点导航">
+      <a class="brand" href="../../"><img src="../../assets/brand.svg" width="26" height="26" alt="">BouvierC</a>
+      <a href="../../projects/accent-lens.html">← 项目详情</a>
+    </nav>
+  </header>
+  <main>
+    <header class="intro">
+      <p class="eyebrow">语音分析工具</p>
+      <h1>普通话口音倾向识别</h1>
+      <p>朗读一段普通话，看看这次发音与哪些口音更接近。</p>
+    </header>
+    <section class="panel" aria-labelledby="recorder-title">
+      <div class="panel-head">
+        <h2 id="recorder-title">录音体验</h2>
+        <div class="connection"><span id="connection-state" role="status">正在连接识别服务…</span><button id="retry" class="text-button" type="button" hidden>重新连接</button></div>
+      </div>
+      <div class="prompt">
+        <p class="small">请朗读这段文字</p>
+        <p class="read-text">今天的天气很好，我想用普通话清楚地读完这段话。我们准备去附近的公园散步，也想顺便买一些新鲜水果。</p>
+      </div>
+      <div class="settings">
+        <label for="sensitivity">口音敏感度</label>
+        <input id="sensitivity" type="range" min="0" max="1" step="0.05" value="0.65" aria-describedby="sensitivity-help">
+        <output for="sensitivity" id="sensitivity-value">65%</output>
+        <p id="sensitivity-help">调高后，较弱的口音特征在结果中会更明显。</p>
+      </div>
+      <p class="disclosure">每段最多录制 12 秒。点击「发送并识别」后，音频会发送到 BouvierC 的电脑，由模型处理。</p>
+      <div class="actions">
+        <button class="primary" type="button" id="primary" disabled>开始录音</button>
+        <button class="secondary" type="button" id="discard" hidden>放弃这段录音</button>
+        <span id="elapsed" aria-hidden="true" hidden></span>
+      </div>
+      <p id="message" class="message" role="status">请在安静的环境中录音。</p>
+      <noscript><p>请在浏览器中启用 JavaScript，以使用麦克风并连接识别服务。</p></noscript>
+    </section>
+    <section class="panel result" aria-labelledby="result-title" id="result" hidden>
+      <p class="eyebrow">模型判断最接近</p>
+      <h2 id="result-title"></h2>
+      <p id="result-info"></p>
+      <p class="warning" id="quality-warning" hidden></p>
+      <h3>各类口音倾向</h3>
+      <ol id="probabilities"></ol>
+      <p class="footer-note">结果反映这段录音的发音特征。</p>
+    </section>
+  </main>
+</body>
+</html>

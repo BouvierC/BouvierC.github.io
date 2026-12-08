@@ -1,0 +1,71 @@
+:root {
+  color-scheme: light;
+  --paper: #eeeee6;
+  --panel: #fffef8;
+  --soft: #efeee4;
+  --ink: #18261e;
+  --muted: #505e54;
+  --green: #1e6e59;
+  --button-ink: white;
+  --line: #cbcec1;
+  --warn: #8c4f13;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #101916; --panel: #19251f; --soft: #21342b;
+    --ink: #eff7ef; --muted: #b6c7bb; --green: #8bd7b4;
+    --button-ink: #10261b; --line: #3c5044; --warn: #f1bd83;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui, "Microsoft YaHei", sans-serif; }
+button, input, output { font: inherit; }
+a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
+.topbar { border-bottom: 1px solid var(--line); background: var(--panel); }
+nav, main { width: min(880px, calc(100% - 40px)); margin-inline: auto; }
+nav { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 62px; }
+nav a { text-decoration: none; font-size: 14px; font-weight: 650; }
+nav a:hover { text-decoration: underline; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font-size: 20px; letter-spacing: -.06em; color: var(--ink); }
+main { margin-block: clamp(32px, 5vw, 64px) 70px; }
+h1, h2, h3, p { margin: 0; }
+.intro { margin-bottom: 24px; }
+.eyebrow { color: var(--green); font-size: 13px; font-weight: 700; letter-spacing: .08em; }
+h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.2; margin: 6px 0 12px; letter-spacing: -.035em; }
+.intro > p:last-child, .small, .disclosure, .settings p, .message, #result-info, .footer-note { color: var(--muted); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 13px; padding: clamp(18px, 3.5vw, 34px); }
+.panel-head, .connection, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.panel-head { justify-content: space-between; gap: 8px 20px; margin-bottom: 18px; }
+h2 { font-size: clamp(21px, 3.2vw, 28px); line-height: 1.35; }
+.connection { font-size: 13px; color: var(--muted); }
+.connection [data-status="online"] { color: var(--green); }
+.connection [data-status="offline"], .warning { color: var(--warn); }
+.prompt { padding: clamp(16px, 3vw, 25px); border: 1px solid var(--line); border-radius: 9px; background: var(--soft); }
+.small { font-size: 13px; }
+.read-text { margin-top: 7px; font-size: clamp(18px, 2.6vw, 25px); font-weight: 650; line-height: 1.65; }
+.settings { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 12px; margin-block: 20px; }
+.settings label, output { font-size: 14px; font-weight: 650; }
+.settings input { width: clamp(90px, 20vw, 170px); accent-color: var(--green); }
+.settings p { flex: 1 1 240px; font-size: 13px; }
+.disclosure, .message, .footer-note, #result-info, .warning { font-size: 14px; }
+.actions { margin: 14px 0 8px; }
+button { border: 1px solid transparent; border-radius: 6px; cursor: pointer; font-weight: 650; }
+.primary, .secondary { min-height: 43px; padding: 8px 18px; }
+.primary { background: var(--green); color: var(--button-ink); }
+.secondary { border-color: var(--line); background: transparent; color: var(--ink); }
+.text-button { background: transparent; color: var(--green); padding: 4px; text-decoration: underline; text-underline-offset: 3px; }
+button:disabled { opacity: .55; cursor: default; }
+#elapsed { color: var(--green); font-variant-numeric: tabular-nums; }
+.result { margin-top: 18px; }
+.result h2 { margin: 5px 0; }
+.result h3 { font-size: 16px; margin-top: 16px; }
+.result ol { list-style: none; padding: 0; margin: 10px 0 14px; display: grid; gap: 6px; }
+.result li { display: flex; position: relative; isolation: isolate; overflow: hidden; justify-content: space-between; padding: 7px 11px; border: 1px solid var(--line); border-radius: 5px; font-size: 14px; }
+.result li::before { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 0; width: var(--share); background: var(--green); opacity: .16; }
+@media (max-width: 420px) {
+  nav, main { width: calc(100% - 24px); }
+  .settings p { flex-basis: 100%; }
+}
