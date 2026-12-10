@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>BouvierC · 游戏开发作品集</title>
-  <meta name="description" content="BouvierC 的游戏开发作品集。在线试玩平台解谜游戏 Only Jump Twice 和物理动作游戏《灵躲》，了解玩法与关卡的设计过程。">
+  <title>文际翔 BouvierC · 游戏策划作品集</title>
+  <meta name="description" content="文际翔的游戏策划作品集。观看实机、试玩游戏、体验赛季奖励提案，也可查看 B 站代表视频、同人谱面与视觉作品。">
   <meta name="theme-color" content="#121514">
-  <meta property="og:title" content="BouvierC · 游戏开发作品集">
-  <meta property="og:description" content="试玩 Only Jump Twice 和《灵躲》，通过实机画面了解我的游戏制作与关卡设计。">
+  <meta property="og:title" content="文际翔 BouvierC · 游戏策划作品集">
+  <meta property="og:description" content="试玩游戏、查看系统策划提案，浏览 B 站代表视频与同人创作。">
   <meta property="og:image" content="https://bouvierc.github.io/assets/images/frosted-forest.webp">
   <link rel="icon" href="assets/brand.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/site.css?v=2">
-  <script src="assets/site.js?v=3" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=3">
+  <script src="assets/site.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -19,7 +19,7 @@
     <div class="wrap head-inner">
       <a class="brand" href="#home" aria-label="BouvierC 首页"><img src="assets/brand.svg" width="31" height="31" alt="">BouvierC</a>
       <nav class="main-nav" id="main-nav" aria-label="主导航">
-        <a href="#projects">作品</a><a href="#about">关于我</a><a href="#contact">联系</a>
+        <a href="#projects">游戏 Demo</a><a href="#media">自媒体运营</a><a href="#fanart">同人创作</a><a href="#about">关于我</a><a href="#contact">联系</a>
       </nav>
       <div class="head-actions">
         <button type="button" class="icon-btn js-only" id="theme-toggle" aria-label="切换到浅色模式" title="切换到浅色模式"><svg class="icon theme-sun" aria-hidden="true"><use href="assets/icons.svg#sun"></use></svg><svg class="icon theme-moon" aria-hidden="true"><use href="assets/icons.svg#moon"></use></svg></button>
@@ -37,13 +37,13 @@
       <div class="hero-shade"></div>
       <div class="wrap hero-wrap">
         <div class="hero-copy">
-          <p class="kicker hero-kicker"><span class="signal" aria-hidden="true"></span> GAME DEVELOPMENT PORTFOLIO</p>
+          <p class="kicker hero-kicker"><span class="signal" aria-hidden="true"></span> 文际翔 · 澳门科技大学</p>
           <h1 id="hero-title">BouvierC<span>.</span></h1>
-          <p class="hero-role">游戏开发者<span class="role-line" aria-hidden="true"></span>关卡设计</p>
-          <p class="hero-intro">我用 Unity 和 C# 做游戏。从两次起跳的限制，到一整段可玩的关卡，我关心玩家如何发现自己的路线。</p>
+          <p class="hero-role">游戏系统策划<span class="role-line" aria-hidden="true"></span>关卡设计</p>
+          <p class="hero-intro">我用 Unity 和 C# 做可玩的原型，再根据玩家卡住的位置调整规则和关卡。这里收录了我的游戏、B 站投稿和同人创作。</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" id="hero-play" href="games/only-jump-twice/"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg><span>试玩 Only Jump Twice</span></a>
-            <a class="btn btn-secondary" href="#projects">浏览作品<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-down"></use></svg></a>
+            <a class="btn btn-primary" id="hero-play" href="#game-demo"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg><span>观看实机演示</span></a>
+            <a class="btn btn-secondary" href="games/only-jump-twice/">在线试玩<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a>
           </div>
         </div>
         <div class="hero-gallery">
@@ -57,55 +57,73 @@
       </div>
     </section>
     <section class="works wrap" id="projects" aria-labelledby="works-title">
-      <div class="section-head">
-        <div><p class="kicker section-kicker">SELECTED WORK</p><h2 id="works-title">精选作品<span class="accent-dot">.</span></h2></div>
-        <div class="filters js-only" role="group" aria-label="按作品类型筛选">
-          <button type="button" aria-pressed="true" data-filter="all">全部</button>
-          <button type="button" aria-pressed="false" data-filter="game">游戏</button>
-          <button type="button" aria-pressed="false" data-filter="tool">工具</button>
+      <div class="section-head"><h2 id="works-title">游戏 Demo</h2></div>
+      <article class="demo-feature" id="game-demo" aria-labelledby="jump-title">
+        <video class="game-film" controls playsinline preload="none" poster="assets/images/game-demo.webp" width="1280" height="720" aria-label="Only Jump Twice 三分钟实机演示" aria-describedby="jump-blurb">
+          <source src="assets/media/game-demo.mp4" type="video/mp4">
+          <a href="assets/media/game-demo.mp4">打开 MP4 演示</a>
+        </video>
+        <div class="demo-summary">
+          <p class="work-kind">独立开发 · Unity / C#</p>
+          <h3 id="jump-title" lang="en">Only Jump Twice</h3>
+          <p id="jump-blurb">一关只有两次起跳，落地也不会恢复。三分钟实机里，你可以看到我怎样用落点、钥匙和移动平台，让同一条规则撑起不同的路线。</p>
+          <div class="work-actions"><a class="work-button" href="games/only-jump-twice/">在线试玩</a><a class="text-link" href="projects/only-jump-twice.html">看关卡拆解 <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <div class="related-work">
+        <article class="related-item">
+          <img class="related-cover" src="assets/images/lingdo-play.webp" alt="灵躲中角色蓄力起跳，虚线标记预计的飞行轨迹" loading="lazy" width="1440" height="810">
+          <div><p class="work-kind">团队游戏 · 原型阶段主策划</p><h3><a href="projects/lingdo.html">灵躲 <span lang="en">Lingdo</span></a></h3><p>同一次蓄力既能越过石坎，也能撞开敌人。我负责《轮回》原型的关卡顺序与探索路线。</p>
+          <div class="inline-links"><a class="text-link" href="https://lingdo.pnng.fun/">在线试玩 ↗</a><a class="text-link" href="projects/lingdo.html">原型记录 ↗</a></div></div>
+        </article>
+        <article class="related-item season-item">
+          <div class="reward-preview"><span>赛季保底</span><strong>黄金</strong><span>动态徽章</span></div>
+          <div><p class="work-kind">《超级洞洞乐》· 个人设计提案</p><h3><a href="projects/season-rewards.html">S1 天梯赛季奖励</a></h3><p>掉回白银，还能领黄金奖励吗？在活动页原型中切换赛季阶段，查看保底、领取与补发规则。</p>
+          <a class="text-link" href="projects/season-rewards.html">体验活动页原型 ↗</a></div>
+        </article>
+      </div>
+    </section>
+    <section class="channel-band" id="media" aria-labelledby="media-title">
+      <div class="wrap"><div class="section-head"><h2 id="media-title">自媒体运营</h2><a class="text-link" href="https://space.bilibili.com/384557759">B 站个人空间 ↗</a></div>
+        <div class="channel-grid">
+          <div class="channel-stats"><p class="work-kind">一般路过c酱 · 哔哩哔哩</p><div class="view-count">34.8<span>万</span></div><p class="stat-label">最高单条播放</p><p class="stat-detail">代表投稿截至 2026 年 12 月 10 日的公开播放量。按个人投稿统计，平均每条播放 1 万以上。</p></div>
+          <article class="channel-video" aria-labelledby="video-title">
+            <div class="channel-entry"><p class="work-kind">2023.02.20 发布 · 27 秒</p><h3 id="video-title">奥森是一位魁梧女子</h3><p>发布在个人账号上的描改短片。原视频简介里也保留了本家的出处。</p>
+              <div class="work-actions"><a class="work-button" href="https://www.bilibili.com/video/BV1RD4y1376J/">去 B 站观看 ↗</a><button type="button" id="embed-toggle" aria-expanded="false" aria-controls="bili-frame" class="text-link js-only">在本站播放</button></div>
+            </div><div class="embed-frame" id="bili-frame" hidden></div>
+          </article>
         </div>
       </div>
-      <p class="visually-hidden" aria-live="polite" id="filter-status"></p>
-      <div class="project-grid">
-        <article class="project-card" data-kind="game">
-          <a class="project-link" href="projects/only-jump-twice.html" aria-labelledby="jump-title">
-            <div class="card-cover"><img src="assets/images/forest.webp" alt="第 16 关实机画面，角色面对月光下的钥匙和上锁的出口" width="1280" height="720"></div>
-            <div class="card-content"><p class="card-type"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#gamepad"></use></svg>独立游戏<span>/</span>平台解谜</p><div class="card-title"><h3 id="jump-title" lang="en">Only Jump Twice</h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></div><p class="card-summary">每次挑战只有两次起跳。观察落点，在实验室、森林和悬空笼影三个章节的 30 个关卡中规划路线。</p><ul class="tags"><li>Unity</li><li>C#</li><li>关卡设计</li></ul></div>
-          </a>
-          <a class="media-label quick-play" href="games/only-jump-twice/" aria-label="在线试玩 Only Jump Twice"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg>在线试玩</a>
-        </article>
-        <article class="project-card" data-kind="game">
-          <a class="project-link" href="projects/lingdo.html" aria-labelledby="lingdo-title">
-            <div class="card-cover"><img src="assets/images/lingdo-title.webp" alt="《灵躲》网页版标题画面，暗色背景中浮现发光的中英文游戏名" width="1440" height="810"></div>
-            <div class="card-content"><p class="card-type"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#gamepad"></use></svg>团队游戏<span>/</span>物理动作</p><div class="card-title"><h3 id="lingdo-title">灵躲 <small lang="en">Lingdo</small></h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></div><p class="card-summary">在暗夜里瞄准、蓄力，松开按键跃过石坎，或借一次冲撞击退敌人。</p><ul class="tags"><li>动作设计</li><li>物理交互</li><li>关卡原型</li></ul></div>
-          </a>
-          <a class="media-label quick-play" href="https://lingdo.pnng.fun/" aria-label="在线试玩灵躲"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg>在线试玩</a>
-        </article>
-        <article class="project-card" data-kind="tool">
-          <a class="project-link" href="projects/accent-lens.html" aria-labelledby="accent-title">
-            <div class="card-cover tool-cover"><div class="tool-screen"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="assets/images/accent.webp" alt="普通话口音倾向识别工具的模型训练与验证看板" width="1280" height="587"></div></div>
-            <div class="card-content"><p class="card-type"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tools"></use></svg>开发工具<span>/</span>语音分析</p><div class="card-title"><h3 class="zh-title" id="accent-title">普通话口音识别</h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></div><p class="card-summary">朗读一段普通话，查看模型给出的口音倾向。在同一看板中检查训练与验证结果。</p><ul class="tags"><li>Python</li><li>语音分类</li><li>机器学习</li></ul></div>
-          </a>
-          <a class="media-label quick-play" href="tools/accent/" aria-label="在线体验普通话口音识别"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg>录音识别</a>
-        </article>
+    </section>
+    <section class="art-section wrap" id="fanart" aria-labelledby="art-title">
+      <div class="section-head"><h2 id="art-title">同人创作</h2></div>
+      <div class="art-grid">
+        <figure class="mania-feature"><a href="assets/images/art-mania.webp" aria-label="查看 I Race The Dawn 四键谱面大图"><img src="assets/images/art-mania.webp" alt="四条音轨在 1 分 18 秒至 1 分 22 秒间的音符分布及全曲密度" width="1280" height="720" loading="lazy"></a>
+          <figcaption><p class="work-kind">osu!mania · 四键自制谱</p><h3 lang="en">I Race The Dawn</h3><p>我为 Kevin Penkin feat. michiyo Honda 的原曲编排了 1,739 个音符，其中有 97 个长按。点开谱面可以看这一段的四轨安排。</p></figcaption>
+        </figure>
+        <div class="design-pair"><h3>绘画与平面设计</h3>
+          <figure><a href="assets/images/art-orbit.webp" aria-label="查看个人视觉作品全图"><img src="assets/images/art-orbit.webp" width="1269" height="714" alt="亮色圆心四周分布着红褐色弧带与碎片的个人视觉作品" loading="lazy"></a><figcaption>个人视觉作品 <span>色彩与动势习作</span></figcaption></figure>
+          <figure><a href="assets/images/art-citrus.webp" aria-label="查看永州柑橘节主视觉全图"><img src="assets/images/art-citrus.webp" width="1266" height="396" alt="九分甜 一份爱，永州柑橘节山景与人物主题横幅" loading="lazy"></a><figcaption>永州柑橘节主视觉 <span>湖南卫视国际频道实习作品</span></figcaption></figure>
+        </div>
       </div>
     </section>
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="wrap about-grid">
-        <div><p class="kicker section-kicker">ABOUT ME</p><h2 id="about-title">关于我<span class="accent-dot">.</span></h2>
-          <p class="about-lead">从做出能玩的原型，<br>到看懂玩家的选择。</p>
-          <p class="body-copy">我在澳门科技大学学习数字媒体技术。做独立项目时，我写角色控制、搭关卡，再看玩家在哪一步犹豫或重来。在团队里，我把这些观察带回关卡设计和测试。</p>
+        <div><h2 id="about-title">关于我<span class="accent-dot">.</span></h2>
+          <p class="about-lead">文际翔</p>
+          <p class="body-copy">澳门科技大学数字媒体艺术本科，预计 2027 年 6 月毕业。希望在深圳或大湾区从事游戏系统策划，可每周 5 天全勤、长期实习。</p>
+          <div class="inline-links about-links"><a class="text-link" href="projects/accent-lens.html">普通话口音识别项目 ↗</a><a class="text-link" href="tools/accent/">在线录音识别 ↗</a></div>
         </div>
-        <div class="experience"><h3>制作与实践</h3>
-          <div class="experience-row"><p class="exp-date">2026.06 — 08</p><div><h4>创梦天地 <span>游戏运营与后端工程师</span></h4><p>协助客服平台数据迁移，开发用于玩家调研和记录比对的查询工具。</p></div></div>
-          <div class="experience-row"><p class="exp-date">2025.06 — 08</p><div><h4>创梦天地 <span>游戏运营与开发支持</span></h4><p>参与《超级洞洞乐》内测，跟进操作体验问题，并支持《神庙逃亡》《梦幻花园》的活动排期。</p></div></div>
+        <div class="experience"><h3>实习与教育经历</h3>
+          <div class="experience-row"><p class="exp-date">2026.06 — 08</p><div><h4>长沙梦聚信息科技有限公司 <span>后端工程师实习生（AI 数据方向）</span></h4><p>协助客服平台数据迁移，开发用于玩家调研和记录比对的查询工具。</p></div></div>
+          <div class="experience-row"><p class="exp-date">2025.06 — 08</p><div><h4>深圳市创梦天地科技有限公司 <span>用户运营实习</span></h4><p>参与《超级洞洞乐》内测，跟进操作体验问题，并支持梦幻系列的活动排期。</p></div></div>
           <div class="experience-row"><p class="exp-date">2024.06 — 08</p><div><h4>湖南卫视 <span>节目制作与设计实习生</span></h4><p>参与拍摄与后期剪辑，为永州柑橘节设计舞台海报。</p></div></div>
-          <div class="experience-row"><p class="exp-date">2023.09 — 至今</p><div><h4>澳门科技大学 <span>数字媒体技术本科</span></h4><p>创思社成员，关注游戏开发、交互设计与数字媒体。</p></div></div>
+          <div class="experience-row"><p class="exp-date">2023.09 — 至今</p><div><h4>澳门科技大学 <span>数字媒体艺术本科</span></h4><p>创思社成员，关注游戏开发、交互设计与数字媒体。</p></div></div>
         </div>
       </div>
     </section>
     <section class="contact wrap" id="contact" aria-labelledby="contact-title">
-      <div><p class="kicker section-kicker">CONTACT</p><h2 id="contact-title">联系我<span class="accent-dot">.</span></h2><p class="body-copy">欢迎交流游戏制作、关卡设计与合作机会。</p></div>
+      <div><h2 id="contact-title">联系我<span class="accent-dot">.</span></h2><p class="body-copy">欢迎交流系统策划实习、关卡设计与创作合作。</p></div>
       <div class="contact-links"><a href="mailto:320386524@qq.com" class="contact-email">320386524@qq.com <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a><div><a href="https://github.com/BouvierC">GitHub <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a><a href="https://space.bilibili.com/384557759">哔哩哔哩 <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a><a href="tel:+8618873980101">+86 188 7398 0101</a></div></div>
     </section>
   </main>

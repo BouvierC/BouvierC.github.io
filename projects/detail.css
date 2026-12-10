@@ -29,6 +29,7 @@
 .case-facts dd { margin: 0; font-weight: 600; }
 .case-page .case-play { display: inline-flex; gap: .6rem; align-items: center; margin-top: 1.3rem; border-radius: 4px; padding: .62rem 1.1rem; background: var(--accent, #bbef83); color: var(--bg, #101418); font-weight: 720; }
 .case-page .case-play:hover { filter: brightness(.91); }
+.case-title .demo-jump-link { display: inline-block; margin-left: 1em; }
 .case-figure { margin: 0; }
 .case-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line, #354046); border-radius: 4px; background: var(--surface, #1a2125); }
 .case-figure figcaption { margin: .65rem 0 0; color: var(--muted, #aab5b7); font-size: .83rem; line-height: 1.6; }

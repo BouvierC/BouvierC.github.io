@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S1 天梯赛季奖励 · BouvierC 游戏策划作品集</title>
+  <meta name="description" content="文际翔以《超级洞洞乐》为题的个人系统策划提案。体验赛季进行中、结算与邮件补发三个阶段的奖励页。">
+  <link rel="icon" href="../assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="detail.css">
+  <script src="../assets/site.js" defer></script>
+  <style>
+    .reward-figure { margin: 0; }
+    .reward-figure figcaption { margin: .8rem 0 0; color: var(--muted); font-size: .88rem; }
+    .reward-stage { min-width: 0; margin: 0; padding: clamp(1rem, 4vw, 2.7rem); border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+    .reward-stage legend { padding-inline: .45rem; color: var(--muted); font-size: .9rem; font-weight: 650; }
+    .reward-stage input { margin: .45rem .25rem .45rem 0; accent-color: var(--accent); }
+    .reward-stage label { margin-right: 1.2rem; white-space: nowrap; cursor: pointer; }
+    .reward-stage input:checked + label { color: var(--accent); font-weight: 700; }
+    .reward-panels { margin-top: 1.2rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+    .reward-panel { display: none; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: clamp(1.25rem, 5vw, 4rem); align-items: center; }
+    #season-active:checked ~ .reward-panels .during,
+    #season-closed:checked ~ .reward-panels .closing,
+    #season-mailed:checked ~ .reward-panels .mailed { display: grid; }
+    .reward-panel h2 { margin: .15rem 0 .5rem; font-size: clamp(1.8rem, 4.8vw, 3.9rem); line-height: 1.15; letter-spacing: -.045em; }
+    .reward-state { color: var(--accent); font-weight: 650; }
+    .reward-reason { max-width: 32em; color: var(--muted); }
+    .reward-panel dl { display: grid; gap: .5rem; margin: 0; padding-inline-start: 1.1rem; border-inline-start: 2px solid var(--accent); }
+    .reward-panel dl div { display: grid; grid-template-columns: 5em 1fr; gap: .6rem; }
+    .reward-panel dt { color: var(--muted); }
+    .reward-panel dd { margin: 0; }
+    .reward-content { margin-top: clamp(2.4rem, 5vw, 4.5rem); }
+    .reward-content h2 { margin: 0 0 .7rem; font-size: clamp(1.2rem, 2.3vw, 1.6rem); }
+    .reward-content p { color: var(--muted); line-height: 1.85; }
+    .reward-config { width: 100%; margin-top: 1rem; border-collapse: collapse; }
+    .reward-config th, .reward-config td { text-align: left; border-bottom: 1px solid var(--line); padding: .65rem .8rem; }
+    .reward-config thead { background: var(--surface); }
+    @media (max-width: 640px) {
+      .reward-panels .reward-panel { grid-template-columns: 1fr; }
+      .reward-stage label { margin-right: .55rem; font-size: .9rem; }
+    }
+  </style>
+</head>
+<body class="case-page">
+  <a class="case-skip" href="#project">跳至案例内容</a>
+  <header class="case-header">
+    <nav class="case-shell case-navbar" aria-label="网站导航">
+      <a class="case-brand" href="../index.html" aria-label="BouvierC 首页"><img src="../assets/brand.svg" width="28" height="28" alt="">BouvierC</a>
+      <a class="case-back" href="../index.html#projects"><span aria-hidden="true">←</span> 返回作品集</a>
+    </nav>
+  </header>
+  <main id="project" class="case-shell">
+    <article aria-labelledby="project-title">
+      <header class="case-title">
+        <div>
+          <p class="case-kind">《超级洞洞乐》个人设计提案</p>
+          <h1 id="project-title">S1 天梯赛季奖励</h1>
+          <p class="case-summary">玩家第一次冲到黄金，还敢再打一场吗？我把已经赢得的奖励和下一场排位的输赢分开，让玩家在掉段后仍能看见自己保住了什么。</p>
+        </div>
+        <dl class="case-facts" aria-label="案例信息">
+          <div><dt>作者</dt><dd>文际翔</dd></div>
+          <div><dt>设计内容</dt><dd>奖励规则、活动页与验收</dd></div>
+        </dl>
+      </header>
+      <figure class="reward-figure">
+        <fieldset class="reward-stage">
+          <legend>活动页原型 · 切换阶段</legend>
+          <input type="radio" name="season" id="season-active" checked><label for="season-active">赛季中</label>
+          <input type="radio" name="season" id="season-closed"><label for="season-closed">结算后</label>
+          <input type="radio" name="season" id="season-mailed"><label for="season-mailed">逾期补发</label>
+          <div class="reward-panels" aria-live="polite">
+            <section class="reward-panel during">
+              <div><p class="reward-state">已保底</p><h2>黄金动态徽章</h2><p class="reward-reason">你本季到过黄金。继续排位时，即使段位下降，这枚徽章也会为你保留。</p></div>
+              <dl><div><dt>当前段位</dt><dd>白银</dd></div><div><dt>本季最高</dt><dd>黄金</dd></div><div><dt>下一档</dt><dd>升至铂金可获得动态头像框</dd></div></dl>
+            </section>
+            <section class="reward-panel closing">
+              <div><p class="reward-state">待领取</p><h2>领取黄金动态徽章</h2><p class="reward-reason">S1 已结算。本季最高为黄金，你可以在结算后 48 小时内领取。</p></div>
+              <dl><div><dt>结算依据</dt><dd>S1 最高段位</dd></div><div><dt>奖励数量</dt><dd>1 件</dd></div><div><dt>领取成功</dt><dd>页面更新为「已领取」</dd></div></dl>
+            </section>
+            <section class="reward-panel mailed">
+              <div><p class="reward-state">已补发至邮箱</p><h2>徽章在邮件里</h2><p class="reward-reason">48 小时已过。你还没领走的黄金动态徽章已寄到游戏邮箱，可以在那里收取。</p></div>
+              <dl><div><dt>奖励归属</dt><dd>S1 赛季</dd></div><div><dt>查收位置</dt><dd>游戏邮箱</dd></div><div><dt>新赛季</dt><dd>独立记录最高段位</dd></div></dl>
+            </section>
+          </div>
+        </fieldset>
+        <figcaption>示例玩家曾到黄金，赛季结束时为白银。切换阶段可查看这份奖励如何从保底变为可领取，再变为邮件补发。</figcaption>
+      </figure>
+      <section class="reward-content">
+        <h2>参与资格与奖档</h2>
+        <p>本季至少完成 1 场有效排位才有结算资格，0 场不参与发奖。在下列示例中，只发玩家达到的最高一档，共 1 件外观，不叠加低档奖励，也不增加战力。</p>
+        <table class="reward-config" aria-label="奖励配置示例">
+          <thead><tr><th scope="col">赛季最高段位</th><th scope="col">对应外观</th></tr></thead>
+          <tbody><tr><th scope="row">白银</th><td>纪念徽章</td></tr><tr><th scope="row">黄金</th><td>动态徽章</td></tr><tr><th scope="row">铂金</th><td>动态头像框</td></tr></tbody>
+        </table>
+      </section>
+      <div class="case-notes">
+        <section class="case-note">
+          <h2>卡在结算时刻，怎么判？</h2>
+          <p>用服务器记录的赛果入账时间判断归属。截止前入账的升段计入 S1。手动领取与到期补发共用同一条玩家与赛季发奖记录。验收时模拟领取后断线、连续点击，以及领取和补发同时发生，检查最终只到账一份。</p>
+        </section>
+        <section class="case-note">
+          <h2>怎么验证玩家还愿意继续打？</h2>
+          <p>如果进入灰度测试，我会按段位比较两组首次升段的玩家，观察 24 小时内再打至少一场排位的比例。同时检查重复或漏发笔数、邮件补发占比，并记录玩家是否仍在询问掉段会不会丢奖。</p>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer class="case-footer"><div class="case-shell">
+    <a href="../index.html#projects"><span aria-hidden="true">←</span> 返回全部作品</a>
+    <span class="case-footer-rule">BouvierC · 游戏策划作品集</span>
+  </div></footer>
+</body>
+</html>

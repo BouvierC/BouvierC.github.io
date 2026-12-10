@@ -48,27 +48,13 @@ if (menuToggle && navigation) {
   });
 }
 
-const filters = document.querySelectorAll("[data-filter]");
-const cards = document.querySelectorAll(".project-card");
-filters.forEach((filter) => {
-  filter.addEventListener("click", () => {
-    let count = 0;
-    filters.forEach((button) => button.setAttribute("aria-pressed", String(button === filter)));
-    cards.forEach((card) => {
-      card.hidden = filter.dataset.filter !== "all" && card.dataset.kind !== filter.dataset.filter;
-      if (!card.hidden) count += 1;
-    });
-    document.querySelector("#filter-status").textContent = "显示 " + count + " 个作品";
-  });
-});
-
 const sceneImage = document.querySelector("#hero-image");
 if (sceneImage) {
   const scenes = [
     {
       title: "Only Jump Twice", name: "主菜单美术", layout: "art",
       src: "frosted-forest.webp", mobile: "frosted-forest-small.webp", srcset: sceneImage.srcset, alt: sceneImage.alt,
-      url: "games/only-jump-twice/", action: "试玩 Only Jump Twice", icon: "play"
+      url: "#game-demo", action: "观看实机演示", icon: "play"
     },
     {
       title: "灵躲", name: "微光之森 · 实机", layout: "play",
@@ -76,10 +62,9 @@ if (sceneImage) {
       url: "https://lingdo.pnng.fun/", action: "试玩 灵躲", icon: "play"
     },
     {
-      title: "普通话口音识别", name: "录音与识别结果", layout: "tool",
-      src: "accent-recognition.webp", mobile: "accent-recognition-mobile.webp",
-      alt: "普通话口音识别工具的一次录音结果，模型给出普通话标准倾向",
-      url: "tools/accent/", action: "体验口音识别", icon: "arrow-up-right"
+      title: "I Race The Dawn", name: "四键谱面", layout: "chart",
+      src: "art-mania.webp", alt: "I Race The Dawn 的四轨音符安排和全曲密度图",
+      url: "#fanart", action: "查看同人谱面", icon: "arrow-down"
     }
   ];
   const sceneProject = document.querySelector("#scene-project");
@@ -105,5 +90,26 @@ if (sceneImage) {
       sceneName.textContent = scene.name;
       sceneCount.firstChild.textContent = String(currentScene + 1).padStart(2, "0");
     });
+  });
+}
+
+const embedToggle = document.querySelector("#embed-toggle");
+const embedFrame = document.querySelector("#bili-frame");
+if (embedToggle && embedFrame) {
+  embedToggle.addEventListener("click", () => {
+    if (embedFrame.hidden) {
+      const player = document.createElement("iframe");
+      player.title = "哔哩哔哩播放器：奥森是一位魁梧女子";
+      player.src = "https://player.bilibili.com/player.html?bvid=BV1RD4y1376J&autoplay=0";
+      player.allow = "fullscreen; picture-in-picture";
+      player.allowFullscreen = true;
+      embedFrame.append(player);
+      embedFrame.hidden = false;
+    } else {
+      embedFrame.hidden = true;
+      embedFrame.replaceChildren();
+    }
+    embedToggle.setAttribute("aria-expanded", String(!embedFrame.hidden));
+    embedToggle.textContent = embedFrame.hidden ? "在本站播放" : "收起播放器";
   });
 }
