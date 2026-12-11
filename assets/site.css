@@ -307,6 +307,16 @@ main section[id], #game-demo { scroll-margin-top: 22px; }
 .js #embed-toggle { display: inline-flex; }
 .embed-frame { aspect-ratio: 16/9; background: #101314; }
 .embed-frame iframe { width: 100%; height: 100%; display: block; border: 0; }
+.map-groups { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(24px, 5vw, 72px); margin-bottom: clamp(30px, 4vw, 55px); }
+.map-groups section { min-width: 0; }
+.map-groups h3 { font-size: clamp(20px, 1.7vw, 26px); margin-bottom: 12px; }
+.map-series { color: var(--muted); font-size: 14px; margin: -4px 0 10px; }
+.map-list { padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.map-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 2px; border-bottom: 1px solid var(--line); }
+.map-link strong, .map-link small { display: block; overflow-wrap: anywhere; }
+.map-link strong { font-size: 17px; }
+.map-link small { color: var(--muted); line-height: 1.6; font-size: 13px; margin-top: 3px; }
+.map-link:hover strong, .map-link > span:last-child { color: var(--accent); }
 .art-grid { display: grid; align-items: start; grid-template-columns: minmax(0,1.55fr) minmax(0,1fr); gap: clamp(23px, 4.5vw, 70px); }
 .art-grid figure { margin: 0; }
 .art-grid figure a { display: block; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
@@ -331,7 +341,7 @@ main section[id], #game-demo { scroll-margin-top: 22px; }
 @media (max-width: 740px) {
   .main-nav { gap: 0 20px; flex-wrap: wrap; }
   .main-nav a { padding: 8px 0; }
-  .demo-feature, .channel-grid, .art-grid { grid-template-columns: 1fr; }
+  .demo-feature, .channel-grid, .art-grid, .map-groups { grid-template-columns: 1fr; }
   .demo-summary { padding: 19px; }
   .game-film { height: auto; }
   .related-work { grid-template-columns: 1fr; }

@@ -64,7 +64,7 @@ if (sceneImage) {
     {
       title: "I Race The Dawn", name: "四键谱面", layout: "chart",
       src: "art-mania.webp", alt: "I Race The Dawn 的四轨音符安排和全曲密度图",
-      url: "#fanart", action: "查看同人谱面", icon: "arrow-down"
+      url: "#creations", action: "查看自制谱面", icon: "arrow-down"
     }
   ];
   const sceneProject = document.querySelector("#scene-project");
