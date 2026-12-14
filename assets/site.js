@@ -62,8 +62,8 @@ if (sceneImage) {
       url: "https://lingdo.pnng.fun/", action: "试玩 灵躲", icon: "play"
     },
     {
-      title: "EGO GAMIFICATION", name: "四键谱面 · 8.47★", layout: "chart",
-      src: "ego-gamification.webp", alt: "EGO GAMIFICATION 的 8.47 星四键谱面 To help us fade",
+      title: "EGO GAMIFICATION", name: "谱面背景 · 8.47★", layout: "chart",
+      src: "ego-gamification-bg.jpg", alt: "EGO GAMIFICATION 的谱面原背景，紫色与黄绿色图案呈放射状排列",
       url: "#ego-gamification", action: "查看谱面预览", icon: "arrow-down"
     }
   ];

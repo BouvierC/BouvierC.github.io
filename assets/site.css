@@ -321,7 +321,8 @@ main section[id], #game-demo { scroll-margin-top: 22px; }
 .art-grid figure { margin: 0; }
 .art-grid figure a, .chart-poster { display: block; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
 .art-grid figure a:hover, .chart-poster:hover { border-color: var(--accent); }
-.art-grid figure img, .chart-poster img { width: 100%; height: auto; }
+.art-grid figure img { width: 100%; height: auto; }
+.chart-poster img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #0b0713; }
 .chart-caption { padding-top: 18px; }
 .chart-versions { margin-top: 18px; }
 .chart-versions .map-link { font-size: 14px; }
