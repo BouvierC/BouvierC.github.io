@@ -62,9 +62,9 @@ if (sceneImage) {
       url: "https://lingdo.pnng.fun/", action: "试玩 灵躲", icon: "play"
     },
     {
-      title: "I Race The Dawn", name: "四键谱面", layout: "chart",
-      src: "art-mania.webp", alt: "I Race The Dawn 的四轨音符安排和全曲密度图",
-      url: "#creations", action: "查看自制谱面", icon: "arrow-down"
+      title: "EGO GAMIFICATION", name: "四键谱面 · 8.47★", layout: "chart",
+      src: "ego-gamification.webp", alt: "EGO GAMIFICATION 的 8.47 星四键谱面 To help us fade",
+      url: "#ego-gamification", action: "查看谱面预览", icon: "arrow-down"
     }
   ];
   const sceneProject = document.querySelector("#scene-project");
@@ -93,23 +93,25 @@ if (sceneImage) {
   });
 }
 
-const embedToggle = document.querySelector("#embed-toggle");
-const embedFrame = document.querySelector("#bili-frame");
-if (embedToggle && embedFrame) {
-  embedToggle.addEventListener("click", () => {
-    if (embedFrame.hidden) {
+document.querySelectorAll("button[data-bvid]").forEach((toggle) => {
+  const frame = document.getElementById(toggle.getAttribute("aria-controls"));
+  const poster = toggle.dataset.poster && document.getElementById(toggle.dataset.poster);
+  const closedLabel = toggle.textContent;
+  toggle.addEventListener("click", () => {
+    if (frame.hidden) {
       const player = document.createElement("iframe");
-      player.title = "哔哩哔哩播放器：奥森是一位魁梧女子";
-      player.src = "https://player.bilibili.com/player.html?bvid=BV1RD4y1376J&autoplay=0";
+      player.title = "哔哩哔哩播放器：" + toggle.dataset.videoTitle;
+      player.src = "https://player.bilibili.com/player.html?bvid=" + toggle.dataset.bvid + "&autoplay=0";
       player.allow = "fullscreen; picture-in-picture";
       player.allowFullscreen = true;
-      embedFrame.append(player);
-      embedFrame.hidden = false;
+      frame.append(player);
+      frame.hidden = false;
     } else {
-      embedFrame.hidden = true;
-      embedFrame.replaceChildren();
+      frame.hidden = true;
+      frame.replaceChildren();
     }
-    embedToggle.setAttribute("aria-expanded", String(!embedFrame.hidden));
-    embedToggle.textContent = embedFrame.hidden ? "在本站播放" : "收起播放器";
+    if (poster) poster.hidden = !frame.hidden;
+    toggle.setAttribute("aria-expanded", String(!frame.hidden));
+    toggle.textContent = frame.hidden ? closedLabel : "收起播放器";
   });
-}
+});

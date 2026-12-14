@@ -10,8 +10,8 @@
   <meta property="og:description" content="试玩游戏、查看系统策划提案，浏览 B 站代表视频、osu!mania 赛事谱面与视觉创作。">
   <meta property="og:image" content="https://bouvierc.github.io/assets/images/frosted-forest.webp">
   <link rel="icon" href="assets/brand.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/site.css?v=4">
-  <script src="assets/site.js?v=5" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=5">
+  <script src="assets/site.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -89,7 +89,7 @@
           <div class="channel-stats"><p class="work-kind">一般路过c酱 · 哔哩哔哩</p><div class="view-count">34.8<span>万</span></div><p class="stat-label">最高单条播放</p><p class="stat-detail">代表投稿截至 2026 年 12 月 10 日的公开播放量。按个人投稿统计，平均每条播放 1 万以上。</p></div>
           <article class="channel-video" aria-labelledby="video-title">
             <div class="channel-entry"><p class="work-kind">2023.02.20 发布 · 27 秒</p><h3 id="video-title">奥森是一位魁梧女子</h3><p>发布在个人账号上的描改短片。原视频简介里也保留了本家的出处。</p>
-              <div class="work-actions"><a class="work-button" href="https://www.bilibili.com/video/BV1RD4y1376J/">去 B 站观看 ↗</a><button type="button" id="embed-toggle" aria-expanded="false" aria-controls="bili-frame" class="text-link js-only">在本站播放</button></div>
+              <div class="work-actions"><a class="work-button" href="https://www.bilibili.com/video/BV1RD4y1376J/">去 B 站观看 ↗</a><button type="button" id="embed-toggle" data-bvid="BV1RD4y1376J" data-video-title="奥森是一位魁梧女子" aria-expanded="false" aria-controls="bili-frame" class="text-link js-only">在本站播放</button></div>
             </div><div class="embed-frame" id="bili-frame" hidden></div>
           </article>
         </div>
@@ -117,9 +117,25 @@
         </section>
       </div>
       <div class="art-grid">
-        <figure class="mania-feature"><a href="assets/images/art-mania.webp" aria-label="查看 I Race The Dawn 四键谱面大图"><img src="assets/images/art-mania.webp" alt="四条音轨在 1 分 18 秒至 1 分 22 秒间的音符分布及全曲密度" width="1280" height="720" loading="lazy"></a>
-          <figcaption><p class="work-kind">osu!mania · 四键自制谱</p><h3 lang="en">I Race The Dawn</h3><p>我为 Kevin Penkin feat. michiyo Honda 的原曲编排了 1,739 个音符，其中有 97 个长按。点开谱面可以看这一段的四轨安排。</p></figcaption>
-        </figure>
+        <article class="mania-feature" id="ego-gamification" aria-labelledby="ego-title">
+          <a class="chart-poster" id="ego-poster" href="https://www.bilibili.com/video/BV1sha8zxEZK/" aria-label="在 B 站观看 EGO GAMIFICATION 的 8.47 星谱面预览">
+            <img src="assets/images/ego-gamification.webp" alt="To help us fade 的四轨音符分布，视频对应的难度为 8.47 星" width="1280" height="720" loading="lazy">
+          </a>
+          <div class="embed-frame" id="ego-frame" hidden></div>
+          <div class="chart-caption">
+            <p class="work-kind">osu!mania · 四键自制谱 · crazyrenard</p>
+            <h3 id="ego-title" lang="en">EGO GAMIFICATION</h3>
+            <p>我为 HALLEY HARD SOUND UNIT 的这首曲子制作了两个四键难度。B 站视频展示的是 8.47 星的《To help us fade》，全长 10 分 16 秒。</p>
+            <div class="work-actions">
+              <a class="work-button" href="https://www.bilibili.com/video/BV1sha8zxEZK/">去 B 站看谱面预览 ↗</a>
+              <button type="button" data-bvid="BV1sha8zxEZK" data-video-title="EGO GAMIFICATION · To help us fade" data-poster="ego-poster" aria-controls="ego-frame" aria-expanded="false" class="text-link js-only">在本站播放</button>
+            </div>
+            <ul class="map-list chart-versions" aria-label="osu! 上的谱面难度">
+              <li><a class="map-link" href="https://osu.ppy.sh/beatmapsets/2427782#mania/5285510"><span lang="en">To help us fade</span><span>8.47★ ↗</span></a></li>
+              <li><a class="map-link" href="https://osu.ppy.sh/beatmapsets/2427782#mania/6030790"><span lang="en">collapse of EGO</span><span>8.92★ ↗</span></a></li>
+            </ul>
+          </div>
+        </article>
         <div class="design-pair"><h3>绘画与平面设计</h3>
           <figure><a href="assets/images/art-orbit.webp" aria-label="查看个人视觉作品全图"><img src="assets/images/art-orbit.webp" width="1269" height="714" alt="亮色圆心四周分布着红褐色弧带与碎片的个人视觉作品" loading="lazy"></a><figcaption>个人视觉作品 <span>色彩与动势习作</span></figcaption></figure>
           <figure><a href="assets/images/art-citrus.webp" aria-label="查看永州柑橘节主视觉全图"><img src="assets/images/art-citrus.webp" width="1266" height="396" alt="九分甜 一份爱，永州柑橘节山景与人物主题横幅" loading="lazy"></a><figcaption>永州柑橘节主视觉 <span>湖南卫视国际频道实习作品</span></figcaption></figure>
