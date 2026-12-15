@@ -20,8 +20,8 @@
 .case-page .case-back:hover, .case-footer a:hover { color: var(--accent, #bbef83); }
 .case-title { display: grid; grid-template-columns: minmax(0, 1fr) minmax(205px, .39fr); align-items: end; gap: 3rem; margin: clamp(3rem, 7vw, 6rem) 0 clamp(1.75rem, 3.7vw, 3.1rem); }
 .case-kind { margin: 0 0 .65rem; color: var(--accent, #bbef83); font-size: .9rem; font-weight: 650; }
-.case-title h1 { margin: 0; color: var(--text, #edf2ef); font-size: clamp(2.6rem, 5.6vw, 5rem); line-height: 1.08; font-weight: 700; letter-spacing: -.058em; }
-.case-title .case-en { font-family: "DM Sans", "Segoe UI", sans-serif; }
+.case-title h1 { margin: 0; color: var(--text, #edf2ef); font-size: clamp(2.25rem, 5.15vw, 4.55rem); line-height: 1.18; font-weight: 700; letter-spacing: -.015em; }
+.case-title .case-en { font-family: "DM Sans", "Segoe UI", sans-serif; letter-spacing: -.05em; }
 .case-summary { max-width: 39em; margin: 1.2rem 0 0; color: var(--muted, #aab5b7); font-size: clamp(1rem, 1.75vw, 1.18rem); line-height: 1.85; }
 .case-facts { display: grid; gap: .45rem; margin: 0; padding: .3rem 0 .3rem 1.3rem; border-left: 2px solid var(--line, #354046); font-size: .9rem; }
 .case-facts div { display: grid; grid-template-columns: 4em 1fr; gap: .75rem; }
@@ -47,7 +47,9 @@
 @media (max-width: 750px) {
   .case-shell { width: min(100% - 36px, 660px); }
   .case-navbar { min-height: 60px; }
-  .case-title { grid-template-columns: 1fr; gap: 1.4rem; }
+  .case-title { grid-template-columns: 1fr; gap: 1.35rem; margin-top: 2.2rem; }
+  .case-title h1 { font-size: clamp(1.85rem, 9.4vw, 2.9rem); }
+  .case-title .demo-jump-link { margin-left: .65em; }
   .case-facts { font-size: .86rem; }
   .case-notes { grid-template-columns: 1fr; gap: 1.65rem; }
   .case-pair { grid-template-columns: 1fr; }

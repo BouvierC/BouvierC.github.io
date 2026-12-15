@@ -4,31 +4,38 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>S1 天梯赛季奖励 · BouvierC 游戏策划作品集</title>
-  <meta name="description" content="BouvierC 以《超级洞洞乐》为题的个人系统策划提案。体验赛季进行中、结算与邮件补发三个阶段的奖励页。">
+  <meta name="description" content="以《超级洞洞乐》为题的个人系统策划提案。在活动页原型中体验掉段保底、结算领取和邮件补发。">
   <link rel="icon" href="../assets/brand.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/site.css">
-  <link rel="stylesheet" href="detail.css">
-  <script src="../assets/site.js" defer></script>
+  <link rel="stylesheet" href="../assets/site.css?v=8">
+  <link rel="stylesheet" href="detail.css?v=8">
+  <script src="../assets/site.js?v=8" defer></script>
   <style>
-    .reward-figure { margin: 0; }
-    .reward-figure figcaption { margin: .8rem 0 0; color: var(--muted); font-size: .88rem; }
-    .reward-stage { min-width: 0; margin: 0; padding: clamp(1rem, 4vw, 2.7rem); border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+    .reward-stage { min-width: 0; margin: 0; padding: clamp(1rem, 3.5vw, 2.5rem); border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
     .reward-stage legend { padding-inline: .45rem; color: var(--muted); font-size: .9rem; font-weight: 650; }
-    .reward-stage input { margin: .45rem .25rem .45rem 0; accent-color: var(--accent); }
-    .reward-stage label { margin-right: 1.2rem; white-space: nowrap; cursor: pointer; }
-    .reward-stage input:checked + label { color: var(--accent); font-weight: 700; }
-    .reward-panels { margin-top: 1.2rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
-    .reward-panel { display: none; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: clamp(1.25rem, 5vw, 4rem); align-items: center; }
-    #season-active:checked ~ .reward-panels .during,
-    #season-closed:checked ~ .reward-panels .closing,
-    #season-mailed:checked ~ .reward-panels .mailed { display: grid; }
-    .reward-panel h2 { margin: .15rem 0 .5rem; font-size: clamp(1.8rem, 4.8vw, 3.9rem); line-height: 1.15; letter-spacing: -.045em; }
-    .reward-state { color: var(--accent); font-weight: 650; }
-    .reward-reason { max-width: 32em; color: var(--muted); }
-    .reward-panel dl { display: grid; gap: .5rem; margin: 0; padding-inline-start: 1.1rem; border-inline-start: 2px solid var(--accent); }
-    .reward-panel dl div { display: grid; grid-template-columns: 5em 1fr; gap: .6rem; }
-    .reward-panel dt { color: var(--muted); }
-    .reward-panel dd { margin: 0; }
+    .reward-switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .reward-switch input { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; }
+    .reward-switch label { padding: .7rem .1rem; text-align: center; border-bottom: 2px solid var(--line); color: var(--muted); cursor: pointer; }
+    .reward-switch label:hover { background: var(--surface-hover); }
+    .reward-switch input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .reward-switch input:checked + label { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+    .reward-card { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: clamp(1.25rem, 5vw, 4rem); padding-top: clamp(1.4rem, 3vw, 2.5rem); }
+    .reward-panel { display: none; }
+    #season-active:checked ~ .reward-card .during,
+    .reward-switch:not([data-delivery]) #season-closed:checked ~ .reward-card .closing,
+    .reward-switch:not([data-delivery]) #season-mailed:checked ~ .reward-card .mailed,
+    [data-delivery="mail"] #season-active:not(:checked) ~ .reward-card .mailed,
+    [data-delivery="manual"] #season-active:not(:checked) ~ .reward-card .claimed { display: block; }
+    .reward-card h2 { display: flex; align-items: center; gap: .25em; margin: .15rem 0 .65rem; font-size: clamp(1.65rem, 4.2vw, 3.3rem); line-height: 1.2; }
+    .reward-card h2 img { width: 1.55em; height: auto; flex: none; }
+    .reward-state { color: var(--accent); font-weight: 650; margin-bottom: .25rem; }
+    .reward-reason { color: var(--muted); }
+    .reward-card dl { display: grid; gap: .5rem; margin: 0; padding-inline-start: 1.1rem; border-inline-start: 2px solid var(--accent); }
+    .reward-card dl div { display: grid; grid-template-columns: 4em 1fr; gap: 1rem; }
+    .reward-card dt { color: var(--muted); }
+    .reward-card dd { margin: 0; }
+    .reward-card button { min-height: 44px; margin-top: 1rem; border-radius: 4px; padding: .55rem 1.2rem; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+    .reward-card button:hover { filter: brightness(.92); }
+    #reset-reward { grid-column: 1 / -1; justify-self: end; min-height: 44px; margin-top: .65rem; text-decoration: underline; text-underline-offset: .25em; color: var(--accent); }
     .reward-content { margin-top: clamp(2.4rem, 5vw, 4.5rem); }
     .reward-content h2 { margin: 0 0 .7rem; font-size: clamp(1.2rem, 2.3vw, 1.6rem); }
     .reward-content p { color: var(--muted); line-height: 1.85; }
@@ -36,8 +43,9 @@
     .reward-config th, .reward-config td { text-align: left; border-bottom: 1px solid var(--line); padding: .65rem .8rem; }
     .reward-config thead { background: var(--surface); }
     @media (max-width: 640px) {
-      .reward-panels .reward-panel { grid-template-columns: 1fr; }
-      .reward-stage label { margin-right: .55rem; font-size: .9rem; }
+      .reward-card { grid-template-columns: 1fr; }
+      .reward-switch label { font-size: .88rem; }
+      .case-title h1 { font-size: clamp(1.9rem, 9vw, 2.6rem); }
     }
   </style>
 </head>
@@ -53,41 +61,44 @@
     <article aria-labelledby="project-title">
       <header class="case-title">
         <div>
-          <p class="case-kind">《超级洞洞乐》个人设计提案</p>
+          <p class="case-kind">《超级洞洞乐》个人系统策划提案</p>
           <h1 id="project-title">S1 天梯赛季奖励</h1>
-          <p class="case-summary">玩家第一次冲到黄金，还敢再打一场吗？我把已经赢得的奖励和下一场排位的输赢分开，让玩家在掉段后仍能看见自己保住了什么。</p>
+          <p class="case-summary">刚升到黄金，玩家可能怕掉段丢奖，也可能拿到保底就停手。我在活动页同时展示已保住的奖励和下一档目标，给玩家一个继续冲分的理由。</p>
         </div>
-        <dl class="case-facts" aria-label="案例信息">
-          <div><dt>作者</dt><dd>BouvierC</dd></div>
-          <div><dt>设计内容</dt><dd>奖励规则、活动页与验收</dd></div>
+        <dl class="case-facts" aria-label="结算规则">
+          <div><dt>发奖依据</dt><dd>赛季最高段位</dd></div>
+          <div><dt>领取期限</dt><dd>结算后 48 小时</dd></div>
         </dl>
       </header>
-      <figure class="reward-figure">
-        <fieldset class="reward-stage">
-          <legend>活动页原型 · 切换阶段</legend>
+      <fieldset class="reward-stage">
+        <legend>活动页原型 · 切换阶段</legend>
+        <div class="reward-switch">
           <input type="radio" name="season" id="season-active" checked><label for="season-active">赛季中</label>
           <input type="radio" name="season" id="season-closed"><label for="season-closed">结算后</label>
-          <input type="radio" name="season" id="season-mailed"><label for="season-mailed">逾期补发</label>
-          <div class="reward-panels" aria-live="polite">
-            <section class="reward-panel during">
-              <div><p class="reward-state">已保底</p><h2>黄金动态徽章</h2><p class="reward-reason">你本季到过黄金。继续排位时，即使段位下降，这枚徽章也会为你保留。</p></div>
-              <dl><div><dt>当前段位</dt><dd>白银</dd></div><div><dt>本季最高</dt><dd>黄金</dd></div><div><dt>下一档</dt><dd>升至铂金可获得动态头像框</dd></div></dl>
-            </section>
-            <section class="reward-panel closing">
-              <div><p class="reward-state">待领取</p><h2>领取黄金动态徽章</h2><p class="reward-reason">S1 已结算。本季最高为黄金，你可以在结算后 48 小时内领取。</p></div>
-              <dl><div><dt>结算依据</dt><dd>S1 最高段位</dd></div><div><dt>奖励数量</dt><dd>1 件</dd></div><div><dt>领取成功</dt><dd>页面更新为「已领取」</dd></div></dl>
-            </section>
-            <section class="reward-panel mailed">
-              <div><p class="reward-state">已补发至邮箱</p><h2>徽章在邮件里</h2><p class="reward-reason">48 小时已过。你还没领走的黄金动态徽章已寄到游戏邮箱，可以在那里收取。</p></div>
-              <dl><div><dt>奖励归属</dt><dd>S1 赛季</dd></div><div><dt>查收位置</dt><dd>游戏邮箱</dd></div><div><dt>新赛季</dt><dd>独立记录最高段位</dd></div></dl>
-            </section>
+          <input type="radio" name="season" id="season-mailed"><label for="season-mailed">48 小时后</label>
+          <div class="reward-card">
+            <div>
+              <div aria-live="polite" aria-atomic="true">
+                <h2><img src="../assets/rank.svg" width="160" height="120" alt="">黄金动态徽章</h2>
+                <div class="reward-panel during"><p class="reward-state">已保底</p><p class="reward-reason">本季到过黄金，即使掉回白银也能保住徽章。</p></div>
+                <div class="reward-panel closing"><p class="reward-state">待领取</p><p class="reward-reason">请在 48 小时内领取。逾期未领的奖励会发到游戏邮箱。</p></div>
+                <div class="reward-panel mailed"><p class="reward-state">已补发</p><p class="reward-reason">请到游戏邮箱查收徽章，活动页不再发放。</p></div>
+                <div class="reward-panel claimed"><p class="reward-state">已领取</p><p class="reward-reason">徽章已放入背包，到期后不会再补发。</p></div>
+              </div>
+              <button type="button" id="claim-reward" hidden>领取徽章</button>
+            </div>
+            <dl>
+              <div><dt>当前段位</dt><dd>白银</dd></div>
+              <div><dt>本季最高</dt><dd>黄金</dd></div>
+              <div><dt>下一档</dt><dd>铂金 · 动态头像框</dd></div>
+            </dl>
           </div>
-        </fieldset>
-        <figcaption>示例玩家曾到黄金，赛季结束时为白银。切换阶段可查看这份奖励如何从保底变为可领取，再变为邮件补发。</figcaption>
-      </figure>
+          <button type="button" id="reset-reward" hidden>重置示例</button>
+        </div>
+      </fieldset>
       <section class="reward-content">
-        <h2>参与资格与奖档</h2>
-        <p>本季至少完成 1 场有效排位才有结算资格，0 场不参与发奖。在下列示例中，只发玩家达到的最高一档，共 1 件外观，不叠加低档奖励，也不增加战力。</p>
+        <h2>奖励配置</h2>
+        <p>本季至少完成 1 场有效排位才有资格领奖。每人只获最高一档的 1 件外观，不叠加低档奖励，不增加战力。</p>
         <table class="reward-config" aria-label="奖励配置示例">
           <thead><tr><th scope="col">赛季最高段位</th><th scope="col">对应外观</th></tr></thead>
           <tbody><tr><th scope="row">白银</th><td>纪念徽章</td></tr><tr><th scope="row">黄金</th><td>动态徽章</td></tr><tr><th scope="row">铂金</th><td>动态头像框</td></tr></tbody>
@@ -95,12 +106,12 @@
       </section>
       <div class="case-notes">
         <section class="case-note">
-          <h2>卡在结算时刻，怎么判？</h2>
-          <p>用服务器记录的赛果入账时间判断归属。截止前入账的升段计入 S1。手动领取与到期补发共用同一条玩家与赛季发奖记录。验收时模拟领取后断线、连续点击，以及领取和补发同时发生，检查最终只到账一份。</p>
+          <h2>如何避免重复发奖？</h2>
+          <p>只计服务器在截止前入账的赛果。手动领取和邮件补发共用一条按玩家与赛季生成的记录。验收时模拟连点、断线重试、领取与补发同时发生，检查每笔奖励只到账一次。</p>
         </section>
         <section class="case-note">
-          <h2>怎么验证玩家还愿意继续打？</h2>
-          <p>如果进入灰度测试，我会按段位比较两组首次升段的玩家，观察 24 小时内再打至少一场排位的比例。同时检查重复或漏发笔数、邮件补发占比，并记录玩家是否仍在询问掉段会不会丢奖。</p>
+          <h2>保底能让玩家多打一场吗？</h2>
+          <p>如有机会测试，我会按段位比较两组玩家，一组按赛季末段位发奖，另一组按最高段位发奖。主要看首次升段后 24 小时内再次排位的比例，同时核对补发占比和重复、漏发笔数。</p>
         </section>
       </div>
     </article>
@@ -109,5 +120,36 @@
     <a href="../index.html#projects"><span aria-hidden="true">←</span> 返回全部作品</a>
     <span class="case-footer-rule">BouvierC · 游戏策划作品集</span>
   </div></footer>
+  <script>
+    (() => {
+      const stage = document.querySelector(".reward-stage");
+      const active = document.getElementById("season-active");
+      const closed = document.getElementById("season-closed");
+      const expired = document.getElementById("season-mailed");
+      const claim = document.getElementById("claim-reward");
+      const reset = document.getElementById("reset-reward");
+      const preview = stage.querySelector(".reward-switch");
+
+      function update() {
+        if (expired.checked && !preview.dataset.delivery) preview.dataset.delivery = "mail";
+        claim.hidden = !closed.checked || !!preview.dataset.delivery;
+        reset.hidden = !preview.dataset.delivery;
+      }
+      stage.addEventListener("change", update);
+      claim.addEventListener("click", () => {
+        if (!closed.checked || preview.dataset.delivery) return;
+        preview.dataset.delivery = "manual";
+        update();
+        reset.focus({ preventScroll: true });
+      });
+      reset.addEventListener("click", () => {
+        delete preview.dataset.delivery;
+        active.checked = true;
+        update();
+        active.focus({ preventScroll: true });
+      });
+      update();
+    })();
+  </script>
 </body>
 </html>

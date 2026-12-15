@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>普通话口音倾向识别 · BouvierC 游戏开发作品集</title>
-  <meta name="description" content="读一段普通话，让模型判断这段语音呈现出的口音倾向。为了检查模型的表现，我把训练状态、样本和验证结果放在同一个网页看板里。">
+  <title>普通话口音倾向识别 · BouvierC 游戏策划作品集</title>
+  <meta name="description" content="体验普通话录音识别，查看 BouvierC 用 KeSpeech 样本搭建的模型验证看板。">
   <link rel="icon" href="../assets/brand.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/site.css">
-  <link rel="stylesheet" href="detail.css">
-  <script src="../assets/site.js" defer></script>
+  <link rel="stylesheet" href="../assets/site.css?v=8">
+  <link rel="stylesheet" href="detail.css?v=8">
+  <script src="../assets/site.js?v=8" defer></script>
 </head>
 <body class="case-page">
   <a class="case-skip" href="#project">跳至项目内容</a>
   <header class="case-header">
     <nav class="case-shell case-navbar" aria-label="网站导航">
       <a class="case-brand" href="../index.html" aria-label="BouvierC 首页"><img src="../assets/brand.svg" width="28" height="28" alt="">BouvierC</a>
-      <a class="case-back" href="../index.html#projects"><span aria-hidden="true">←</span> 返回作品集</a>
+      <a class="case-back" href="../index.html#tools"><span aria-hidden="true">←</span> 返回作品集</a>
     </nav>
   </header>
 
@@ -25,41 +25,41 @@
         <div>
           <p class="case-kind">语音分析工具</p>
           <h1 id="project-title">普通话口音倾向识别</h1>
-          <p class="case-summary">读一段普通话，让模型判断这段语音呈现出的口音倾向。为了检查模型的表现，我把训练状态、样本和验证结果放在同一个网页看板里。</p>
+          <p class="case-summary">我把录音识别和模型验证放在同一套网页里，方便对照朗读结果与训练样本。</p>
           <a class="case-play" href="../tools/accent/">打开录音识别 <span aria-hidden="true">↗</span></a>
         </div>
         <dl class="case-facts" aria-label="项目信息">
-          <div><dt>输入</dt><dd>普通话语音</dd></div>
-          <div><dt>用途</dt><dd>口音倾向判断</dd></div>
-          <div><dt>数据</dt><dd>KeSpeech</dd></div>
+          <div><dt>录音上限</dt><dd>12 秒</dd></div>
+          <div><dt>运行环境</dt><dd>作者的电脑</dd></div>
+          <div><dt>数据集</dt><dd>KeSpeech</dd></div>
         </dl>
       </header>
       <figure class="case-figure">
         <img src="../assets/images/accent-recognition.webp" width="1460" height="668" alt="朗读文本、录音按钮和一次录音的分类结果，本次判断最接近普通话标准倾向。" fetchpriority="high" decoding="async">
-        <figcaption>期末报告中的录音演示。模型把这次朗读分为六个语音片段，汇总后列出各类口音倾向的占比。</figcaption>
+        <figcaption>录音示例 · 10.5 秒有效语音分为 6 个片段，汇总后显示各类口音倾向的占比。</figcaption>
       </figure>
 
       <div class="case-notes">
         <section class="case-note">
-          <h2>朗读与判断</h2>
-          <p>界面提供一段普通话朗读文本，模型根据语音给出口音倾向。相同的文本可以读出不同的发音特征，这正是这项练习想观察的差异。</p>
+          <h2>对比朗读结果</h2>
+          <p>让不同的人读同一段文字，再调高口音敏感度，观察较弱的发音差异。</p>
         </section>
         <section class="case-note">
-          <h2>检查模型表现</h2>
-          <p>训练、验证和测试样本按组显示。打开验证样本时，可以把单条语音的判断放回整个训练过程里查看，方便定位需要进一步检查的样本。</p>
+          <h2>回查验证样本</h2>
+          <p>我将样本分组展示，遇到可疑的判断时，可以打开验证样本逐条检查。</p>
         </section>
       </div>
       <figure class="case-figure">
         <img src="../assets/images/accent.webp" width="1280" height="587" alt="模型验证看板中的训练状态、数据划分与硬件负载。" loading="lazy" decoding="async">
-        <figcaption>模型验证界面 · 训练状态、数据划分和硬件负载。</figcaption>
+        <figcaption>本次实验 · 训练集 1,080 条，验证集和测试集各 144 条。</figcaption>
       </figure>
     </article>
   </main>
 
   <footer class="case-footer">
     <div class="case-shell">
-      <a href="../index.html#projects"><span aria-hidden="true">←</span> 返回全部作品</a>
-      <span class="case-footer-rule">BouvierC · 游戏开发作品集</span>
+      <a href="../index.html#tools"><span aria-hidden="true">←</span> 返回作品集</a>
+      <span class="case-footer-rule">BouvierC · 游戏策划作品集</span>
     </div>
   </footer>
 </body>

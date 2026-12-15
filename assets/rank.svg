@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" fill="none">
+  <defs>
+    <linearGradient id="gold" x2=".22" y2="1">
+      <stop stop-color="#fff6bb"/><stop offset=".46" stop-color="#f2ba55"/><stop offset=".68" stop-color="#ad622c"/><stop offset="1" stop-color="#ffdb7e"/>
+    </linearGradient>
+    <linearGradient id="enamel" x1="0" x2=".65" y2="1">
+      <stop stop-color="#a46431"/><stop offset=".6" stop-color="#5c3221"/><stop offset="1" stop-color="#251e26"/>
+    </linearGradient>
+    <g id="wing" fill="url(#gold)">
+      <path d="m12 34 42 11 4 13-33-8zM25 55l34 8 4 10-26-6zM40 72l24 6 3 8-16-4z"/>
+      <path d="m12 34 42 11 1 4-35-9z" fill="#ffeda0"/>
+    </g>
+    <path id="spark" d="M0-7 1.7-1.7 6 0 1.7 1.7 0 7-1.7 1.7-6 0-1.7-1.7Z"/>
+  </defs>
+  <use href="#wing"/><use href="#wing" transform="translate(160) scale(-1 1)"/>
+  <path d="M80 8 118 34 109 78 80 108 51 78 42 34Z" fill="url(#gold)"/>
+  <path d="M80 16 111 37 103 75 80 99 57 75 49 37Z" fill="url(#enamel)" stroke="#432313" stroke-width="2"/>
+  <path d="M80 22 105 40 98 72 80 91 62 72 55 40Z" stroke="#f6c56e" stroke-width="1.4"/>
+  <path d="m80 8-1 8-30 21-7-3zM109 78l-6-3-23 24v9z" fill="#fff4b1"/>
+  <path fill="url(#gold)" d="M80 31 86.2 47 103 48 90 59 94 76 80 66 66 76 70 59 57 48 74 47Z"/>
+  <path fill="#fff4ae" d="m80 31 0 23-6-7-17 1 13 11 10-5 14 22-4-17 13-11-17-1z"/>
+  <path fill="#b06a30" d="m80 54-10 5-4 17 14-10 14 10z"/>
+  <g fill="#ffe090"><use href="#spark" x="33" y="25"/><use href="#spark" x="124" y="79"/><use href="#spark" transform="translate(125 20) scale(.55)"/><use href="#spark" transform="translate(41 88) scale(.55)"/></g>
+</svg>
